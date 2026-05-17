@@ -1,0 +1,27 @@
+/* HEADER */
+header {
+    position: relative;
+    background: var(--bg3);
+    border-bottom: 1px solid var(--light);
+    color: var(--text2);
+    width: 100%;
+    top: 0;
+    padding: 10px 0;
+    transition: 0.3s;
+    z-index: 7;
+}
+
+header .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    grid-gap: 20px;
+}
+
+.header-logo,
+.header-logo img {
+    position: relative;
+    color: #fff;
+    font-size: 28px;
+    font-weight: bold;
+}

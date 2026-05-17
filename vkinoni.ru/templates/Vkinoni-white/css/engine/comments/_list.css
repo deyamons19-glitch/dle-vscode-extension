@@ -1,0 +1,22 @@
+/* Comments List */
+.mass_comments_action {
+    display: flex;
+    align-items: center;
+    margin-top: 30px;
+}
+
+@media (max-width: 860px) {
+    .mass_comments_action {
+        text-indent: -9999px;
+    }
+}
+
+.mass_comments_action select {
+    margin-right: 20px;
+}
+
+#dle-comments-list [id^="comment"] + [id^="comment"] {
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--dark);
+    padding-bottom: 20px;
+}

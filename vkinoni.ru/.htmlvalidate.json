@@ -1,0 +1,42 @@
+{
+  "extends": ["html-validate:recommended"],
+  "elements": [
+    "html5"
+  ],
+  "plugins": [],
+  "rules": {
+    "close-attr": "error",
+    "close-order": "error",
+    "doctype-style": "error",
+    "no-dup-id": "error",
+    "no-implicit-close": "error",
+    "no-redundant-role": "error",
+    "no-self-closing": "error",
+    "no-unknown-elements": "error",
+    "prefer-button": "error",
+    "prefer-native-element": "error",
+    "require-closing-tags": "error",
+    "require-lang": "warn",
+    "svg-focusable": "error",
+    "void-content": "error",
+    "void-style": "error",
+    "attr-quotes": "error",
+    "button-type": "error",
+    "element-name": "error",
+    "id-pattern": "error",
+    "indent": ["error", { "style": "spaces", "characters": 2 }],
+    "longhand": "error",
+    "no-complex-selector": "off",
+    "no-dup-attr": "error",
+    "no-extra-semi": "error",
+    "no-http-props": "off",
+    "no-multiple-main": "error",
+    "no-raw-characters": "error",
+    "no-trailing-whitespace": "error",
+    "no-unnecessary-wait": "error",
+    "prefer-time": "error",
+    "script-type": "error",
+    "svg-empty-title": "error",
+    "track-caption": "off"
+  }
+}

@@ -1,0 +1,26 @@
+/* Attention / Info Block */
+.attention {
+    position: relative;
+    padding: 20px 30px;
+    background: var(--color1);
+    color: var(--text);
+    border-radius: 10px;
+    margin-bottom: 40px;
+    font-size: 14px;
+    line-height: 18px;
+    grid-column: 1 / -1;
+}
+
+.attention form input {
+    background: var(--light);
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.attention form input[type="submit"] {
+    background: var(--bg);
+}
+
+.attention form input[type="submit"]:hover {
+    background: var(--bg2);
+}

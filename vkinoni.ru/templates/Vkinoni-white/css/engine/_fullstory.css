@@ -1,0 +1,41 @@
+/* Full Story */
+.dle-text p + p,
+.dle-text p + h2 {
+    margin-top: 20px;
+}
+
+.dle-text a {
+    color: var(--color1);
+}
+
+.dle-text iframe,
+.dle-text video {
+    width: 100%;
+    aspect-ratio: 16/9;
+}
+
+.dle-text ol li,
+.dle-text ul li {
+    position: relative;
+    color: #a5a1b2;
+    padding-left: 20px;
+    margin: 15px 0;
+    line-height: 1.5;
+}
+
+.dle-text ol li:before,
+.dle-text ul li:before {
+    content: "";
+    position: absolute;
+    top: 12px;
+    left: 0;
+    width: 4px;
+    height: 4px;
+    background: #808191;
+    border-radius: 50%;
+}
+
+.dle-text ol li strong,
+.dle-text ul li b {
+    color: var(--color3);
+}

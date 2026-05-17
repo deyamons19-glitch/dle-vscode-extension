@@ -1,0 +1,34 @@
+/* Form */
+.dle-form_flex {
+    display: flex;
+    grid-gap: 20px;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.dle-form_flex > div {
+    margin-left: 30px;
+}
+
+.dle-form_flex > div > label {
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+.dle-form_flexno {
+    margin-bottom: 30px;
+}
+
+.dle-form_flexno label {
+    display: block;
+    margin-bottom: 10px;
+    color: #898890;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.wseditor {
+    grid-column: 1 / -1;
+    border-radius: var(--radius);
+    overflow: hidden;
+}

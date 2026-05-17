@@ -1,0 +1,58 @@
+/* TOOLTIP */
+[data-tooltip] {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+}
+
+[data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: -220%;
+    right: 0;
+    opacity: 0;
+    visibility: hidden;
+    width: max-content;
+    max-width: 200px;
+    background: black;
+    padding: 8px;
+    border-radius: 4px;
+    color: #fff;
+    font-size: 12px;
+    text-align: center;
+    line-height: 1.2;
+    transition: all 0.3s;
+    z-index: 10;
+}
+
+[data-tooltip]::before {
+    content: " ";
+    position: absolute;
+    right: 6px;
+    bottom: -6px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: transparent transparent black transparent;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s;
+}
+
+[data-tooltip]:hover::after,
+[data-tooltip]:hover::before {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* RATING COLOR */
+.rating-color {
+    color: #3bb33b;
+}
+
+.rating-color.low {
+    color: #e13535;
+}
+
+.rating-color.middle {
+    color: #ff6702;
+}

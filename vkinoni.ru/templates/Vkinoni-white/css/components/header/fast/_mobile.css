@@ -1,0 +1,49 @@
+/* Стили для мобильной версии header-fast-mobile */
+/* Показывается только если есть класс .header-fast-mobile (для мобильной версии вне header) */
+.header-fast-mobile {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg3);
+    color: var(--text2);
+    padding: 10px 20px;
+    z-index: 8;
+}
+
+@media (max-width: 860px) {
+    .header-fast {
+        display: none;
+    }
+    
+    .header-fast-mobile {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--bg3);
+        color: var(--text2);
+        padding: 10px 20px;
+        z-index: 8;
+        gap: 40px;
+    }
+
+    .header-fast-mobile a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        font-size: 13px;
+        font-weight: 200;
+        color: var(--text2);
+    }
+
+    .header-fast-mobile a i {
+        font-size: 20px;
+    }
+}

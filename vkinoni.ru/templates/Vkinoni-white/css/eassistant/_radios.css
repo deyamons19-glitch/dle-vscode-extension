@@ -1,0 +1,35 @@
+/* Кастомные радио-кнопки */
+input[type="radio"] {
+    position: relative;
+    appearance: none;
+    -webkit-appearance: none;
+    vertical-align: middle;
+    display: inline-block;
+    border: 2px solid #5a5a5a;
+    border-radius: 8px;
+    width: 24px;
+    height: 24px;
+    line-height: 24px;
+    margin: 10px 0;
+    margin-right: 15px;
+    cursor: pointer;
+}
+
+input[type="radio"]:checked:before {
+    content: "";
+    position: absolute;
+    display: inline-block;
+    left: 4px;
+    top: 4px;
+    width: 9px;
+    height: 5px;
+    border-radius: 1px;
+    border-left: 3px solid #fff;
+    border-bottom: 3px solid #fff;
+    transform: rotate(-45deg);
+}
+
+input[type="radio"]:checked {
+    background-color: var(--color1);
+    border: 2px solid var(--color1);
+}

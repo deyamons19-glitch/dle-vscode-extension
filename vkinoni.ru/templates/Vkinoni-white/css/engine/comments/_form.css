@@ -1,0 +1,20 @@
+/* Comment Form */
+.dle-comm form textarea + .dle-form_flex {
+    margin-top: 20px;
+}
+
+.dle-comm_submit {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+@media (max-width: 860px) {
+    .dle-comm_submit {
+        display: block;
+    }
+}
+
+.dle-comm_submit button i {
+    margin-right: 5px;
+}

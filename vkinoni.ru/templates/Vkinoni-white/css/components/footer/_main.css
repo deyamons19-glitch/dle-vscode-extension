@@ -1,0 +1,58 @@
+/* FOOTER */
+footer {
+    position: relative;
+    background: var(--bg3);
+    color: #fff;
+    padding: 30px 0;
+}
+
+footer .container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+@media (max-width: 860px) {
+    footer .container {
+        justify-content: center;
+    }
+}
+
+.footer-logo {
+    font-size: 30px;
+    font-weight: bolder;
+    text-transform: uppercase;
+}
+
+@media (max-width: 860px) {
+    .footer-logo,
+    .footer-help,
+    .footer-dev {
+        display: none;
+    }
+}
+
+.footer-copyright {
+    display: block;
+    width: 100%;
+    flex-basis: 100%;
+    color: var(--text2);
+    opacity: 0.4;
+    font-weight: 400;
+    margin-top: 15px;
+    text-align: center;
+}
+
+.footer-dev {
+    position: absolute;
+    color: #797882;
+    font-size: 12px;
+    right: 0;
+    bottom: 0;
+}
+
+.footer-dev > a {
+    color: var(--color3);
+    margin-left: 5px;
+}

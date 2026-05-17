@@ -1,0 +1,26 @@
+/* KEEP FULL - Meta */
+.keep-full_meta {
+    display: flex;
+    align-items: center;
+    grid-gap: 15px;
+    color: #a4a4a4;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 860px) {
+    .keep-full_meta {
+        font-size: 12px;
+    }
+}
+
+.keep-full_meta > span.rating-color {
+    display: inline-block;
+    background: var(--light);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--light);
+    border-radius: 5px;
+    padding: 2px 6px;
+    font-size: 14px;
+    font-weight: bold;
+}

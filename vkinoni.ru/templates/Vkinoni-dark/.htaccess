@@ -1,0 +1,6 @@
+Order deny,allow
+Deny from all
+
+<FilesMatch "\.(css|js|gif|png|jpe?g|webp|svg|json)$">
+    Allow from all
+</FilesMatch>

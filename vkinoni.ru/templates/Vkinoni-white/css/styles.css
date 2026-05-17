@@ -1,0 +1,7 @@
+@import "_variables.css";
+@import "components/_header.css";
+@import "components/_catalog.css";
+@import "components/_keep.css";
+@import "components/_footer.css";
+@import "components/_modal.css";
+@import "components/_misc.css";

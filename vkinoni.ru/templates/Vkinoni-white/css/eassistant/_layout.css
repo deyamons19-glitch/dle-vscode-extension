@@ -1,0 +1,45 @@
+.e-grid2, .e-grid3, .e-grid4, .e-grid5, .e-grid6, .e-grid7 {
+    display: grid;
+    grid-gap: 20px 20px;
+    grid-auto-rows: max-content;
+}
+
+.e-grid7 { grid-template-columns: repeat(7, 1fr); }
+.e-grid6 { grid-template-columns: repeat(6, 1fr); }
+.e-grid5 { grid-template-columns: repeat(5, 1fr); }
+.e-grid4 { grid-template-columns: repeat(4, 1fr); }
+.e-grid3 { grid-template-columns: repeat(3, 1fr); }
+.e-grid2 { grid-template-columns: repeat(2, 1fr); }
+
+.e-flex {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+}
+
+.e-flex50 {
+    flex: 1 1 0%;
+    max-width: 100%;
+    min-width: 50px;
+}
+
+.e-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.e-overlay {
+    position: fixed;
+    background: rgb(0 0 0 / 80%);
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 6;
+}
+
+.e-overlay.active {
+    display: block;
+}

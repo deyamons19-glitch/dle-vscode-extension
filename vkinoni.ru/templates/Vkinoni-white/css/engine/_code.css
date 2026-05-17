@@ -1,0 +1,48 @@
+/* Code Highlighting */
+pre code {
+    display: block;
+    padding: 10px;
+    background: var(--bg2);
+    border: 1px solid var(--light);
+    overflow: auto;
+    white-space: pre;
+}
+
+.hljs-comment, .hljs-quote { color: #a0a1a7; font-style: italic; }
+.hljs-doctag, .hljs-keyword, .hljs-formula { color: #a626a4; }
+.hljs-section, .hljs-name, .hljs-selector-tag, .hljs-deletion, .hljs-subst { color: #e45649; }
+.hljs-literal { color: #0184bb; }
+.hljs-string, .hljs-regexp, .hljs-addition, .hljs-attribute, .hljs-meta-string { color: #50a14f; }
+.hljs-built_in, .hljs-class .hljs-title { color: #c18401; }
+.hljs-attr, .hljs-variable, .hljs-template-variable, .hljs-type, .hljs-selector-class, .hljs-selector-attr, .hljs-selector-pseudo, .hljs-number { color: #986801; }
+.hljs-symbol, .hljs-bullet, .hljs-link, .hljs-meta, .hljs-selector-id, .hljs-title { color: #4078f2; }
+.hljs-emphasis { font-style: italic; }
+.hljs-strong { font-weight: bold; }
+.hljs-link { text-decoration: underline; }
+
+.scriptcode,
+.text_spoiler,
+.title_quote,
+.title_spoiler {
+    padding: 20px;
+    border: 2px solid #e8e8e8;
+    border-radius: 10px;
+}
+
+blockquote, .quote {
+    display: flex;
+    background: #e0ebff;
+    color: #343b4c;
+    border-radius: 10px;
+    padding: 30px;
+    margin: 20px 0;
+    overflow: hidden;
+}
+
+blockquote:before, .quote:before {
+    content: '"';
+    font-size: 60px;
+    font-weight: 700;
+    color: #161e29;
+    margin: -12px 20px 0 0;
+}

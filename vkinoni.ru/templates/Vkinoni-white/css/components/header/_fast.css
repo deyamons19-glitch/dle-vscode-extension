@@ -1,0 +1,3 @@
+/* Подключение стилей для header-fast */
+@import "./fast/_desktop.css";
+@import "./fast/_mobile.css";

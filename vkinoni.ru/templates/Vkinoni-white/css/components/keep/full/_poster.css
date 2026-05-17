@@ -1,0 +1,25 @@
+/* KEEP FULL - Poster */
+.keep-full_poster {
+    position: relative;
+}
+
+.keep-full_poster > img {
+    position: relative;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 9/13;
+    border-radius: var(--radius);
+    z-index: 2;
+}
+
+.keep-full_poster > img:nth-child(2) {
+    position: absolute;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 9 / 13;
+    inset: 0;
+    filter: blur(20px);
+    transform: scale(0.9);
+    transform-origin: 50% 100%;
+    z-index: 1;
+}

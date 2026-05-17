@@ -1,0 +1,26 @@
+/* MODAL LOGIN */
+
+@import "modal/_button.css";
+@import "modal/_form.css";
+@import "modal/_background.css";
+@import "modal/_content.css";
+@import "modal/_social.css";
+
+a[href="#modal-login"] {
+    display: inline-block;
+    background: var(--color1);
+    color: var(--text1);
+    padding: 10px 20px;
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+
+a[href="#modal-login"]:hover {
+    opacity: 0.8;
+}
+
+.modal-login > a i {
+    margin-right: 10px;
+    margin-top: 1px;
+    float: left;
+}

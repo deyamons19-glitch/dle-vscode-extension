@@ -1,0 +1,29 @@
+/* Стили для мобильной версии поиска */
+@media (max-width: 860px) {
+    .header-search form {
+        visibility: hidden;
+        opacity: 0;
+        position: fixed;
+        width: 100%;
+        top: -40px;
+        left: 0;
+        background: var(--bg3);
+        border-radius: 0;
+        padding: 10px;
+        transition: 0.3s;
+        z-index: 5;
+    }
+}
+
+.header-search.active form {
+    visibility: visible;
+    opacity: 1;
+    top: 0;
+}
+
+@media (max-width: 860px) {
+    .header-search_top {
+        width: 100%;
+        left: 0;
+    }
+}

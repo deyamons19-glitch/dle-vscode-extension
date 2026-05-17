@@ -1,0 +1,20 @@
+/* KEEP BEST - Content */
+.keep-best_content {
+    position: relative;
+    box-shadow: inset 0 9999px rgb(15 15 16 / 80%);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 15px 15px 15px 40px;
+    margin-top: 20px;
+    margin-left: -10px;
+    overflow: hidden;
+}
+
+.keep-best_content .posterbg {
+    position: absolute;
+    filter: blur(50px);
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}

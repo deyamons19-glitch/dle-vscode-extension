@@ -1,0 +1,90 @@
+<?php
+
+return [
+    'main_title' => 'Module Management',
+
+    'main_menu' => 'Sections',
+    'main_menu_autolinks' => 'Autolink Insertion',
+    'main_menu_autolinks_desc' => 'Automatic search and insertion of video player links in the content extra field',
+    'main_menu_settings' => 'Settings',
+    'main_menu_settings_desc' => 'Module parameters and configurations for convenient functionality management',
+
+    'main_stats' => 'General Module Statistics',
+    'main_stats_content_player' => 'Content with Video Player',
+    'main_stats_content_no_player' => 'Content without Video Player',
+    'main_stats_cron_last_at' => 'Last Cron Execution',
+    'main_stats_cron_last_at_never' => '-',
+    'main_stats_cache_size' => 'Total Cache Size',
+    'main_stats_version' => 'Version',
+    'main_check_update' => 'Check for Updates',
+    'main_clear_cache' => 'Clear Cache',
+
+    'autolinks_title' => 'Auto Link Insertion',
+
+    'autolinks_stats_all' => 'total content',
+    'autolinks_stats_player' => 'linked',
+    'autolinks_stats_no_player' => 'not linked',
+
+    'autolinks_info' => ' <b>Attention:</b> Before starting, do not forget to create a database backup, as this action cannot be undone in case of incorrect or unexpected behavior.',
+    'autolinks_status_0' => 'Execution Error',
+    'autolinks_status_1' => 'Waiting to Start',
+    'autolinks_status_2' => 'Process Started',
+    'autolinks_status_3' => 'Inserting Links',
+    'autolinks_status_4' => 'Updating Domain',
+    'autolinks_status_5' => 'Process Completed',
+    'autolinks_start' => 'Start Auto Link Insertion',
+    'autolinks_is_processing' => 'The process is not yet completed. If you reload the page, the process will be lost.',
+
+    'settings_title' => 'Settings',
+
+    'settings_search' => 'Search by settings',
+    'settings_search_not_found' => 'Nothing found',
+
+    'settings_tab_general' => 'General',
+    'settings_tab_general_desc' => 'General settings',
+    'settings_general_api_token' => 'API Token',
+    'settings_general_api_token_desc' => 'Token for authorized access to the API',
+    'settings_general_site_id' => 'Site',
+    'settings_general_site_id_desc' => 'Site for linking and managing links',
+
+    'player_tab_general' => 'Player',
+    'player_tab_general_desc' => 'Player settings',
+    'player_general_helper' => 'Helper',
+    'player_general_helper_desc' => 'The helper is used for replacing non-working domains, hiding domains, and loading a backup source in case of errors or missing content',
+
+    'settings_tab_autolinks' => 'Auto Link Insertion',
+    'settings_tab_autolinks_desc' => 'Settings for auto link insertion',
+    'settings_autolinks_xf_embed_url' => 'Field for Video Player Link',
+    'settings_autolinks_xf_embed_url_desc' => 'Field where the video player link will be inserted',
+    'settings_autolinks_xf_imdb_id' => 'Field with IMDb ID',
+    'settings_autolinks_xf_imdb_id_desc' => 'Field containing the IMDb identifier',
+    'settings_autolinks_xf_kinopoisk_id' => 'Field with Kinopoisk ID',
+    'settings_autolinks_xf_kinopoisk_id_desc' => 'Field containing the Kinopoisk identifier',
+    'settings_autolinks_xf_worldart_id' => 'Field with WorldArt ID',
+    'settings_autolinks_xf_worldart_id_desc' => 'Field containing the WorldArt identifier',
+
+    'settings_tab_cron' => 'Task Scheduler (Cron)',
+    'settings_tab_cron_desc' => 'Cron task scheduler settings',
+    'settings_cron_autolinks' => 'Autolink Insertion',
+    'settings_cron_autolinks_desc' => 'Enable or disable auto link insertion',
+    'settings_cron_schedule' => 'Execution Schedule',
+    'settings_cron_schedule_desc' => 'Schedules for task execution',
+    'settings_cron_schedule_1' => 'Every 1 hour',
+    'settings_cron_schedule_2' => 'Every 2 hours',
+    'settings_cron_schedule_3' => 'Every 3 hours',
+    'settings_cron_schedule_4' => 'Every 4 hours',
+    'settings_cron_schedule_6' => 'Every 6 hours',
+    'settings_cron_schedule_12' => 'Every 12 hours',
+    'settings_cron_schedule_24' => 'Every 24 hours',
+    'settings_cron_string' => 'Cron Job',
+    'settings_cron_string_desc' => 'To automate task execution, add this line to your task scheduler',
+
+    'notice_info_title' => 'Information',
+    'notice_success_title' => 'Success',
+    'notice_error_title' => 'Error',
+
+    'notice_api_text' => 'API token or site is not specified',
+    'notice_autolinks_text' => 'Extra field for the player or identifier is not specified',
+    'notice_not_found_text' => 'Content not found',
+    'notice_xf_required_text' => 'One or more required fields are not filled',
+];

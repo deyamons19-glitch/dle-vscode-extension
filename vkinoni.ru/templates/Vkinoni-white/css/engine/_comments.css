@@ -1,0 +1,9 @@
+/* Комментарии — модульные стили */
+@import "comments/_form.css";
+@import "comments/_meta.css";
+@import "comments/_user.css";
+@import "comments/_text.css";
+@import "comments/_actions.css";
+@import "comments/_replies.css";
+@import "comments/_fast_reply.css";
+@import "comments/_list.css";

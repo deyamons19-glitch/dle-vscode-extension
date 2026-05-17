@@ -1,0 +1,11 @@
+/* KEEP BEST - Main Import File */
+/* Этот файл подключает все компоненты блока best */
+
+@import "best/_container.css";
+@import "best/_item.css";
+@import "best/_poster.css";
+@import "best/_content.css";
+@import "best/_title.css";
+@import "best/_meta.css";
+@import "best/_text.css";
+@import "best/_button.css";

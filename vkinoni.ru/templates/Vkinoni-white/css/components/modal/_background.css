@@ -1,0 +1,7 @@
+/* Фон модального окна */
+
+.modal-login_bg {
+    border-radius: var(--radius) 0 0 var(--radius);
+    overflow: hidden;
+    background: linear-gradient(225deg, #e14c03, #190900);
+}

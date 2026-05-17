@@ -1,0 +1,16 @@
+/* FOOTER MENU */
+.footer-menu_sub {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.footer-menu_sub:nth-child(2) {
+    color: var(--text2);
+    font-size: 12px;
+    margin: 20px 0;
+}
+
+.footer-menu_sub a + a {
+    margin-left: 20px;
+}

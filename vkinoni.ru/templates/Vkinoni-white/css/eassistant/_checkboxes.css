@@ -1,0 +1,47 @@
+/* Кастомные чекбоксы */
+input[type="checkbox"], 
+.checkbox input {
+    position: relative;
+    appearance: none;
+    -webkit-appearance: none;
+    vertical-align: middle;
+    display: inline-block;
+    background: var(--bg2);
+    border: 1px solid var(--dark);
+    border-radius: 12px;
+    width: 50px;
+    height: 25px;
+    line-height: 25px;
+    margin: 10px 0;
+    margin-right: 15px;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+input[type="checkbox"]:before, 
+.checkbox input:before {
+    content: "";
+    position: absolute;
+    display: inline-block;
+    left: 0;
+    top: 0;
+    width: 24px;
+    height: 24px;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+input[type="checkbox"]:checked:before, 
+.checkbox input:checked:before {
+    left: 24px;
+}
+
+input[type="checkbox"]:checked, 
+.checkbox input:checked {
+    background: rgb(76, 175, 80);
+    box-shadow: rgb(76, 175, 80) 0px 0px 0px 12px inset;
+    border-color: rgb(76, 175, 80);
+    transition: border 0.4s ease 0s, box-shadow 0.4s ease 0s, background-color 1.2s ease 0s;
+}

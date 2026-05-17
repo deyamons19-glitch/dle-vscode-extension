@@ -1,0 +1,28 @@
+/* FOOTER SOCIAL */
+.footer-soc {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+}
+
+.footer-soc > a {
+    display: inline-block;
+    background: var(--light);
+    color: #a3a7bc;
+    border-radius: var(--radius);
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+    font-size: 20px;
+    text-align: center;
+}
+
+.footer-soc > a + a {
+    margin-left: 10px;
+}
+
+.footer-soc > a:hover {
+    background: var(--color1);
+    color: var(--text);
+}

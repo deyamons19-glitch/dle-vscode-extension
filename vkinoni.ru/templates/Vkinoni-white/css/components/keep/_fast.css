@@ -1,0 +1,37 @@
+/* KEEP FAST */
+.keep-items {
+    background: var(--bg2);
+    padding: 30px 0;
+}
+
+.keep-items_slider {
+    position: relative;
+    overflow: hidden;
+}
+
+@media (max-width: 860px) {
+    .keep-items_slider {
+        overflow: visible;
+    }
+}
+
+.keep-items_head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.keep-items_head h2 {
+    margin-bottom: 0;
+}
+
+.keep-items_nav > i {
+    display: inline-block;
+    background: var(--bg2);
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+    text-align: center;
+}

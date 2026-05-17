@@ -1,0 +1,18 @@
+/* KEEP BEST - Text */
+.keep-best_text {
+    color: #e4e4e4;
+    font-size: 14px;
+    line-height: 1.4;
+    font-weight: 300;
+}
+
+@media (max-width: 860px) {
+    .keep-best_text {
+        font-size: 14px;
+        display: -webkit-box;
+        line-clamp: 4;
+        -webkit-line-clamp: 4;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+}

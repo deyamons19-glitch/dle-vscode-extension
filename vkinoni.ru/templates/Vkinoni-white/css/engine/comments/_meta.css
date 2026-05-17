@@ -1,0 +1,9 @@
+/* Comment Meta */
+.dle-comm_meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    color: var(--text2);
+    margin-bottom: 20px;
+}

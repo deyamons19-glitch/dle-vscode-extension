@@ -1,0 +1,33 @@
+/* Переменные темы */
+:root {
+    --bg: #fff;
+    --bg2: #f2f2f2;
+    --bg3: #0f0f10;
+    --bg4: #292929;
+    --text: #000;
+    --text1: #fff;
+    --text2: #939393;
+    --color1: #007aff;
+    --color2: #238cff;
+    --color3: #7ab912;
+    --light: rgb(255 255 255 / 10%);
+    --light2: rgb(255 255 255 / 20%);
+    --dark: rgb(0 0 0 / 15%);
+    --radius: 12px;
+}
+
+/* Глобальные сбросы */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    line-height: normal;
+    font-family: "Geologica", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+}

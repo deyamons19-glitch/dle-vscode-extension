@@ -1,0 +1,33 @@
+/* Fast Edit */
+.dlepopupnewsedit input,
+.dlepopupnewsedit textarea {
+    background: var(--bg2);
+}
+
+.dlepopupnewsedit .xfieldsrow > b {
+    display: inline-block;
+    margin-top: 20px;
+}
+
+.dlepopupnewsedit .xfieldsrow {
+    display: grid;
+    grid-gap: 20px;
+    grid-auto-rows: max-content;
+    grid-template-columns: 30% 1fr;
+    align-items: center;
+}
+
+@media (max-width: 860px) {
+    .dlepopupnewsedit .xfieldsrow {
+        grid-template-columns: 1fr;
+    }
+}
+
+.dlepopupnewsedit .xfieldsrow + .xfieldsrow {
+    margin-top: 20px;
+}
+
+.dlepopupnewsedit .xfieldscolleft,
+.dlepopupnewsedit .xfieldsrow label {
+    color: #808191;
+}

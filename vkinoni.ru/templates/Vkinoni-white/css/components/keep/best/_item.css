@@ -1,0 +1,13 @@
+/* KEEP BEST - Item */
+.keep-best_item {
+    display: grid;
+    grid-gap: 0;
+    grid-auto-rows: max-content;
+    grid-template-columns: 180px 1fr;
+}
+
+@media (max-width: 860px) {
+    .keep-best_item {
+        grid-template-columns: 160px 1fr;
+    }
+}

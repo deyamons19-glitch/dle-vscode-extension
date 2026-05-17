@@ -1,0 +1,67 @@
+/* Vote */
+#dle-question {
+    display: inline-block;
+    border: 2px solid var(--bg);
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: bold;
+    text-align: center;
+    margin-right: 10px;
+}
+
+.dle-vote {
+    border: 2px solid var(--color1);
+    border-radius: 10px;
+    padding: 30px;
+    margin: 20px 0;
+}
+
+.dle-vote_title {
+    display: flex;
+    align-items: center;
+}
+
+.dle-vote_title h3 {
+    margin: 0 0 0 20px;
+    font-size: 18px;
+}
+
+.dle-vote_title i {
+    font-size: 22px;
+    color: var(--color1);
+}
+
+.pollanswer {
+    margin-top: 20px;
+}
+
+.pollanswer:first-child {
+    margin-top: 0;
+}
+
+.dle-vote_grade {
+    font-weight: 500;
+    opacity: 0.6;
+    margin-bottom: 20px;
+}
+
+.pollprogress,
+.voteprogress {
+    background: var(--dark);
+    height: 6px;
+    margin: 15px 0;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.pollprogress span,
+.voteprogress span {
+    display: block;
+    background: var(--color1);
+    height: 100%;
+    text-indent: -9999px;
+}
+
+.pollallvotes {
+    display: none;
+}

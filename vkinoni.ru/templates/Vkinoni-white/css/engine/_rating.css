@@ -1,0 +1,62 @@
+/* Rating */
+.rating {
+    font-size: 11px;
+}
+
+.unit-rating,
+.unit-rating li a:hover,
+.unit-rating li.current-rating {
+    background-image: url(../dleimages/rating.svg);
+    background-size: 30px auto;
+}
+
+.unit-rating {
+    position: relative;
+    width: 150px;
+    height: 30px;
+    background-position: 0 -30px;
+}
+
+.unit-rating li {
+    float: left;
+    margin: 0;
+    padding: 0;
+    text-indent: -100%;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.unit-rating li a {
+    display: block;
+    width: 30px;
+    height: 30px;
+    text-decoration: none;
+    border: 0 none;
+    position: absolute;
+    z-index: 17;
+}
+
+.unit-rating a.r1-unit { left: 0; }
+.unit-rating a.r2-unit { left: 30px; }
+.unit-rating a.r3-unit { left: 60px; }
+.unit-rating a.r4-unit { left: 90px; }
+.unit-rating a.r5-unit { left: 120px; }
+
+.unit-rating a.r1-unit:hover { width: 30px; }
+.unit-rating a.r2-unit:hover { width: 60px; }
+.unit-rating a.r3-unit:hover { width: 90px; }
+.unit-rating a.r4-unit:hover { width: 120px; }
+.unit-rating a.r5-unit:hover { width: 150px; }
+
+.unit-rating li.current-rating {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 30px;
+    background-position: 0 0;
+    text-indent: -100%;
+    overflow: hidden;
+    white-space: nowrap;
+    z-index: 1;
+}

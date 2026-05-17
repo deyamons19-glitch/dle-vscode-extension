@@ -1,0 +1,5 @@
+/* Стили форм — модульные компоненты */
+@import "_inputs.css";
+@import "_checkboxes.css";
+@import "_radios.css";
+@import "_float-labels.css";

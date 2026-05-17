@@ -1,0 +1,16 @@
+/* KEEP FULL - Background */
+.keep-full_bg {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 75%;
+    height: 100%;
+    z-index: -1;
+}
+
+@media (max-width: 860px) {
+    .keep-full_bg {
+        width: 100%;
+        height: 300px;
+    }
+}

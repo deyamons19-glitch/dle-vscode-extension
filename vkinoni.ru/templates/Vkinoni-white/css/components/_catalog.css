@@ -1,0 +1,73 @@
+/* CATALOG */
+.catalog-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    grid-gap: 20px;
+    background: var(--bg4);
+    width: 155px;
+    line-height: 40px;
+    height: 40px;
+    border-radius: var(--radius);
+    font-weight: bold;
+    text-align: center;
+    cursor: pointer;
+}
+
+.catalog-btn:hover {
+    background: var(--color2);
+    color: #fff;
+}
+
+.catalog-btn.active i:before {
+    content: "\f00d";
+}
+
+.catalog {
+    position: absolute;
+    background: var(--bg);
+    color: var(--text);
+    padding: 20px;
+    box-shadow: 0 6px 25px -1px rgb(0 0 0 / 30%);
+    border-radius: var(--radius);
+    max-width: 290px;
+    top: 100%;
+    left: 0;
+    visibility: hidden;
+    opacity: 0;
+    transition: 0.3s;
+    z-index: 8;
+}
+
+.catalog::before {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: 40%;
+    width: 10px;
+    height: 10px;
+    background: var(--bg2);
+    transform: rotate(45deg);
+}
+
+@media (max-width: 860px) {
+    .catalog::before {
+        left: 60%;
+    }
+}
+
+.catalog.active {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(10px);
+}
+
+.catalog > a {
+    display: inline-block;
+    min-width: 120px;
+    padding: 5px;
+}
+
+.catalog > a:hover {
+    color: var(--color1);
+}

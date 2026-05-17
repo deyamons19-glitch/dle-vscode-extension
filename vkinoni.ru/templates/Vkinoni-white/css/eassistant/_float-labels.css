@@ -1,0 +1,46 @@
+/* Плавающие метки */
+.e-float {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.e-float label {
+    position: absolute;
+    font-size: 10px;
+    top: 8px;
+    left: 20px;
+    transition: 0.3s;
+}
+
+.e-float input::-webkit-input-placeholder,
+.e-float textarea::-webkit-input-placeholder {
+    opacity: 0;
+}
+
+.e-float input:placeholder-shown:not(:focus)::-webkit-input-placeholder,
+.e-float textarea:placeholder-shown:not(:focus)::-webkit-input-placeholder {
+    opacity: 1;
+}
+
+.e-float input:placeholder-shown:not(:focus) + label,
+.e-float textarea:placeholder-shown:not(:focus) + label {
+    opacity: 0;
+    top: 12px;
+}
+
+.e-float input:placeholder-shown {
+    padding: 20px;
+}
+
+.e-float input,
+.e-float textarea,
+.e-float input:focus,
+.e-float textarea:focus {
+    padding: 25px 20px 15px 20px;
+    transition: 0.3s;
+}
+
+.e-float input:focus,
+.e-float textarea:focus {
+    border: 1px solid var(--color1);
+}

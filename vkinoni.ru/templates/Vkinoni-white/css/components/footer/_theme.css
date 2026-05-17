@@ -1,0 +1,59 @@
+/* FOOTER THEME SWITCHER */
+.footer-theme {
+    position: relative;
+    background: var(--light);
+    padding: 10px 20px;
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+
+.footer-theme > div {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    grid-gap: 5px;
+    background: var(--bg3);
+    color: var(--text);
+    padding: 20px;
+    box-shadow: 0 6px 25px -1px rgb(0 0 0 / 30%);
+    border-radius: var(--radius);
+    width: 150px;
+    bottom: 100%;
+    left: 0;
+    visibility: hidden;
+    opacity: 0;
+    transition: 0.3s;
+    font-size: 14px;
+    font-weight: 300;
+    z-index: 8;
+}
+
+.footer-theme > div::before {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: 10%;
+    width: 10px;
+    height: 10px;
+    background: var(--bg3);
+    transform: rotate(45deg);
+}
+
+.footer-theme.active > div {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(-10px);
+}
+
+.footer-theme > div button {
+    color: inherit;
+    font-weight: inherit;
+    cursor: pointer;
+    border: none;
+    background: none;
+    text-align: left;
+}
+
+.footer-theme > div button:hover {
+    color: var(--color1);
+}

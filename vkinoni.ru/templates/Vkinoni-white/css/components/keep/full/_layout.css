@@ -1,0 +1,22 @@
+/* KEEP FULL - Layout */
+.keep-full .container {
+    display: grid;
+    grid-gap: 60px;
+    grid-auto-rows: max-content;
+    grid-template-columns: 300px 1fr;
+    align-items: end;
+    margin-bottom: 40px;
+}
+
+@media (max-width: 860px) {
+    .keep-full .container {
+        grid-template-columns: 120px 1fr;
+        grid-gap: 30px;
+    }
+}
+
+/* Удален пустой класс .keep-full_left, так как он не содержит стилей */
+
+.keep-full_center {
+    overflow: hidden;
+}

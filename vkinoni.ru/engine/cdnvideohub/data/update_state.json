@@ -1,0 +1,9 @@
+{
+    "meta_url": "https:\/\/cdnvideohub.com\/downloads\/distr\/dle\/update.json",
+    "check_interval_minutes": 10080,
+    "last_check_at": 1775838742,
+    "remote_version": "1.4.4",
+    "remote_updated_at": "2026-03-04",
+    "archive_url": "https:\/\/cdnvideohub.com\/downloads\/distr\/dle\/cdnvideohub-v1.4.4.zip",
+    "last_result": "OK"
+}

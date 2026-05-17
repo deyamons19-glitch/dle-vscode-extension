@@ -1,0 +1,25 @@
+/* Форма в модальном окне */
+
+.modal-login form {
+    position: fixed;
+    min-width: 600px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: grid;
+    grid-auto-rows: max-content;
+    grid-template-columns: 300px 450px;
+    background: var(--bg);
+    color: var(--text);
+    border-radius: var(--radius);
+    text-align: center;
+    z-index: 9;
+}
+
+@media (max-width: 860px) {
+    .modal-login form {
+        grid-template-columns: 1fr;
+        min-width: 100%;
+        border-radius: 0;
+    }
+}

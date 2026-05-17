@@ -1,0 +1,32 @@
+/* Comment User */
+.dle-comm_user {
+    display: flex;
+    align-items: center;
+    color: var(--text);
+    margin-right: auto;
+}
+
+.dle-comm_user > img,
+.dle-comm_user .dle-avatar {
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+    object-fit: cover;
+    border-radius: 50%;
+    font-size: 18px;
+    font-weight: bold;
+    margin-right: 15px;
+}
+
+.dle-comm_user > div a {
+    display: block;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 2px;
+}
+
+.dle-comm_user > div span {
+    opacity: 0.5;
+    font-size: 13px;
+    font-weight: 200;
+}

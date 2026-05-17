@@ -1,0 +1,12 @@
+/* KEEP BEST - Poster */
+.keep-best_poster {
+    position: relative;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 9 / 13;
+    border-radius: var(--radius);
+    box-shadow: 4px -4px 20px 0 rgb(0 0 0 / 20%);
+    transition: 0.3s;
+    z-index: 2;
+    overflow: hidden;
+}

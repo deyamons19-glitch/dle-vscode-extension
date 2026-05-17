@@ -1,0 +1,77 @@
+/* Стили для десктопной версии поиска */
+.header-search form {
+    display: flex;
+    align-items: center;
+    background: var(--light);
+    border-radius: var(--radius);
+}
+
+.header-search .fa-magnifying-glass,
+.header-search .fa-xmark {
+    background: var(--light);
+    border-radius: var(--radius);
+    min-width: 40px;
+    height: 40px;
+    line-height: 40px;
+    color: #adb7be;
+    font-size: 14px;
+    text-align: center;
+}
+
+.header-search form .fa-magnifying-glass {
+    margin: 5px;
+    min-width: 30px;
+    height: 30px;
+    line-height: 30px;
+}
+
+.header-search form input {
+    background: none;
+    padding: 0;
+    box-shadow: none;
+    border: none;
+    width: 350px;
+    height: inherit;
+    border-radius: 0;
+    margin-left: 15px;
+}
+
+.header-search form input::placeholder {
+    color: #8b9297;
+}
+
+.header-search form .fa-microphone {
+    display: inline-block;
+    background: transparent;
+    min-width: 40px;
+    height: 40px;
+    line-height: 40px;
+    font-size: 18px;
+    text-align: center;
+}
+
+.header-search .fa-xmark {
+    display: none;
+}
+.header-search.active .fa-xmark {
+    display: inline-block;
+}
+
+.header-search_top {
+    visibility: hidden;
+    opacity: 0;
+    position: absolute;
+    width: 445px;
+    top: 110%;
+    left: auto;
+    background: var(--bg);
+    box-shadow: 0 10px 20px -2px rgb(0 0 0 / 40%);
+    padding: 30px;
+    border-radius: var(--radius);
+    transition: 0.3s;
+}
+
+.header-search_top.active {
+    visibility: visible;
+    opacity: 1;
+}

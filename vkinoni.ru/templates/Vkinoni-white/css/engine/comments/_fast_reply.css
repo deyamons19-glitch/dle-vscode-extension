@@ -1,0 +1,38 @@
+/* Fast Reply Form */
+#dlefastreplycomments {
+    background: var(--bg2);
+    padding: 20px;
+    border-radius: var(--radius);
+    margin-top: 20px;
+}
+
+#dlefastreplycomments .commentsreplyname,
+#dlefastreplycomments .commentsreplymail {
+    display: inline-block;
+    margin-top: 20px;
+}
+
+#dlefastreplycomments input[type="text"] {
+    background: var(--bg);
+}
+
+#dlefastreplycomments .bb-editor {
+    margin-top: 20px;
+}
+
+#dlefastreplycomments .dle-captcha {
+    display: flex;
+    align-items: center;
+    margin: 20px 0;
+}
+
+#dlefastreplycomments .dle-captcha > a img {
+    width: auto;
+    height: 70px;
+    border-radius: var(--radius);
+    margin-right: 20px;
+}
+
+#dlefastreplycomments .save-buttons {
+    display: inline-block;
+}

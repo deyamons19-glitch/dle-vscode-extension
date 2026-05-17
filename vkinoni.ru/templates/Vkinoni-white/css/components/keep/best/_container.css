@@ -1,0 +1,13 @@
+/* KEEP BEST - Container */
+.keep-best {
+    display: grid;
+    grid-gap: 40px;
+    grid-auto-rows: max-content;
+    grid-template-columns: 1fr 350px;
+}
+
+@media (max-width: 860px) {
+    .keep-best {
+        grid-template-columns: 1fr;
+    }
+}

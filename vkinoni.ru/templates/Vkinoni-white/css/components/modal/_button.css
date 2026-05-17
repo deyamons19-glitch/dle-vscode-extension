@@ -1,0 +1,12 @@
+/* Кнопки в модальном окне */
+
+.modal-login_btn > a {
+    background: var(--bg3);
+    padding: 10px 20px;
+    border-radius: var(--radius);
+    color: #fff;
+}
+
+.modal-login_btn > a:hover {
+    opacity: 0.8;
+}

@@ -1,0 +1,38 @@
+/* Navigation */
+.navigation {
+    grid-column: 1 / -1;
+    text-align: center;
+    margin: 30px auto 0;
+}
+
+.navigation a,
+.navigation span,
+.navigation-ajax a {
+    display: inline-block;
+    background-color: var(--bg2);
+    border-radius: 6px;
+    min-width: 50px;
+    height: 50px;
+    line-height: 50px;
+    text-align: center;
+    margin-right: 10px;
+    margin-bottom: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.navigation span {
+    background: var(--color1);
+    color: var(--text1);
+}
+
+.navigation a:hover,
+.navigation-ajax a:hover {
+    background-color: var(--color2);
+    color: #fff;
+}
+
+.navigation .navigation-ajax a,
+.navigation .navigation-ajax span {
+    width: 200px;
+}

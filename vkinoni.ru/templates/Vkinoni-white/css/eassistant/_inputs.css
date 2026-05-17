@@ -1,0 +1,22 @@
+/* Базовые стили для полей ввода */
+input:not([type="radio"], [type="checkbox"]), 
+textarea, 
+select {
+    display: inline-block;
+    background: var(--bg);
+    border: 1px solid var(--dark);
+    color: inherit;
+    padding: 20px;
+    border-radius: var(--radius);
+    width: 100%;
+}
+
+input[type=button], 
+input[type=checkbox], 
+input[type=file], 
+input[type=image], 
+input[type=radio], 
+input[type=reset], 
+input[type=submit] {
+    width: auto;
+}

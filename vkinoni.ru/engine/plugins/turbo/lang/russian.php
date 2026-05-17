@@ -1,0 +1,90 @@
+<?php
+
+return [
+    'main_title' => 'Управление модулем',
+
+    'main_menu' => 'Разделы',
+    'main_menu_autolinks' => 'Автопроставка ссылок',
+    'main_menu_autolinks_desc' => 'Автоматический поиск и вставка ссылок на видеоплеер в доп. поле контента',
+    'main_menu_settings' => 'Настройки',
+    'main_menu_settings_desc' => 'Параметры и конфигурации модуля для удобного управления функциональностью',
+
+    'main_stats' => 'Общая статистика модуля',
+    'main_stats_content_player' => 'Контента с видеоплеером',
+    'main_stats_content_no_player' => 'Контента без видеоплеера',
+    'main_stats_cron_last_at' => 'Последнее выполнение Cron',
+    'main_stats_cron_last_at_never' => '-',
+    'main_stats_cache_size' => 'Общий размер кэша',
+    'main_stats_version' => 'Версия',
+    'main_check_update' => 'Проверить наличие обновлений',
+    'main_clear_cache' => 'Очистить кеш',
+
+    'autolinks_title' => 'Автопроставка ссылок',
+
+    'autolinks_stats_all' => 'всего контента',
+    'autolinks_stats_player' => 'проставлено',
+    'autolinks_stats_no_player' => 'не проставлено',
+
+    'autolinks_info' => ' <b>Внимание:</b> Перед началом не забудьте создать резервную копию базы данных, т.к. данное действие в случае некорректной или не совсем ожидаемой работы, невозможно будет отменить.',
+    'autolinks_status_0' => 'Ошибка выполнения',
+    'autolinks_status_1' => 'Ожидание начала',
+    'autolinks_status_2' => 'Процесс запущен',
+    'autolinks_status_3' => 'Проставка ссылок',
+    'autolinks_status_4' => 'Обновление домена',
+    'autolinks_status_5' => 'Процесс завершен',
+    'autolinks_start' => 'Начать автопроставку',
+    'autolinks_is_processing' => 'Процесс еще не завершен. Если вы перезагрузите страницу, процесс будет утерян.',
+
+    'settings_title' => 'Настройки',
+
+    'settings_search' => 'Поиск по настройкам',
+    'settings_search_not_found' => 'Ничего не найдено',
+
+    'settings_tab_general' => 'Общие',
+    'settings_tab_general_desc' => 'Общие настройки',
+    'settings_general_api_token' => 'API токен',
+    'settings_general_api_token_desc' => 'Токен для авторизованного доступа к API',
+    'settings_general_site_id' => 'Сайт',
+    'settings_general_site_id_desc' => 'Сайт для привязки и управления ссылками',
+
+    'player_tab_general' => 'Плеер',
+    'player_tab_general_desc' => 'Настройки плеера',
+    'player_general_helper' => 'Помощник',
+    'player_general_helper_desc' => 'Помощник предназначен для замены нерабочего домена, скрытия домена и загрузки резервного источника при ошибке или отсутствии контента',
+
+    'settings_tab_autolinks' => 'Автопроставка ссылок',
+    'settings_tab_autolinks_desc' => 'Настройки автопроставки ссылок',
+    'settings_autolinks_xf_embed_url' => 'Поле для ссылки на видеоплеер',
+    'settings_autolinks_xf_embed_url_desc' => 'Поле, куда будет вставляться ссылка на видеоплеер',
+    'settings_autolinks_xf_imdb_id' => 'Поле с IMDb ID',
+    'settings_autolinks_xf_imdb_id_desc' => 'Поле, содержащее идентификатор IMDb',
+    'settings_autolinks_xf_kinopoisk_id' => 'Поле с Кинопоиск ID',
+    'settings_autolinks_xf_kinopoisk_id_desc' => 'Поле, содержащее идентификатор Кинопоиск',
+    'settings_autolinks_xf_worldart_id' => 'Поле с WorldArt ID',
+    'settings_autolinks_xf_worldart_id_desc' => 'Поле, содержащее идентификатор WorldArt',
+
+    'settings_tab_cron' => 'Планировщик задач (Cron)',
+    'settings_tab_cron_desc' => 'Настройки планировщика задач (Cron)',
+    'settings_cron_autolinks' => 'Автопроставка ссылок',
+    'settings_cron_autolinks_desc' => 'Включение или отключение автопроставки ссылок',
+    'settings_cron_schedule' => 'График выполнения',
+    'settings_cron_schedule_desc' => 'Расписания для выполнения задач',
+    'settings_cron_schedule_1' => 'Раз в 1 час',
+    'settings_cron_schedule_2' => 'Раз в 2 часа',
+    'settings_cron_schedule_3' => 'Раз в 3 часа',
+    'settings_cron_schedule_4' => 'Раз в 4 часа',
+    'settings_cron_schedule_6' => 'Раз в 6 часов',
+    'settings_cron_schedule_12' => 'Раз в 12 часов',
+    'settings_cron_schedule_24' => 'Раз в 24 часа',
+    'settings_cron_string' => 'Cron-задание',
+    'settings_cron_string_desc' => 'Для автоматического выполнения задач, добавьте эту строку в ваш планировщик задач',
+
+    'notice_info_title' => 'Информация',
+    'notice_success_title' => 'Успешно',
+    'notice_error_title' => 'Ошибка',
+
+    'notice_api_text' => 'Не указан API токен или сайт',
+    'notice_autolinks_text' => 'Не указано доп. поле на плеер или идентификатор',
+    'notice_not_found_text' => 'Контент не найден',
+    'notice_xf_required_text' => 'Не заполнено одно или несколько обязательных полей',
+];

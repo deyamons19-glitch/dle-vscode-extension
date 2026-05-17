@@ -1,0 +1,8 @@
+/* Loading Layer */
+#loading-layer {
+    background: #000;
+    padding: 20px;
+    text-align: center;
+    color: #fff;
+    border-radius: var(--radius);
+}

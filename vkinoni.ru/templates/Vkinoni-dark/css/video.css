@@ -1,0 +1,18 @@
+<style>
+.player {
+width: 853px;
+height: 480px;
+}
+@media (max-width: 853px) {
+.player {
+width: 853px;
+height: 450px;
+}
+}
+@media (max-width: 853px) {
+.player {
+width: 853px;
+height: 450px;
+}
+}
+</style>

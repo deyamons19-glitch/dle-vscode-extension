@@ -1,0 +1,14 @@
+/* Comment Replies (Nested Comments) */
+.comments-tree-list > li + li {
+    border-top: 1px solid var(--light);
+    margin-top: 30px;
+    padding-top: 30px;
+}
+
+.comments-tree-item > ol {
+    background: var(--bg2);
+    padding: 20px;
+    border-radius: var(--radius);
+    margin-left: 20px;
+    margin-top: 20px;
+}

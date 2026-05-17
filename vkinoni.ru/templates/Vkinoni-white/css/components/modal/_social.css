@@ -1,0 +1,40 @@
+/* Социальные кнопки в модальном окне */
+
+.modal-login_soc span {
+    display: block;
+    color: #767389;
+    margin: 20px 0;
+}
+
+.modal-login_soc > div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-login_soc > div a {
+    position: relative;
+    display: inline-block;
+    width: 45px;
+    height: 45px;
+    overflow: hidden;
+}
+
+.modal-login_soc > div a iframe {
+    position: absolute;
+    top: 12px;
+    left: 0;
+    opacity: 0;
+}
+
+.modal-login_soc > div a + a {
+    margin-left: 15px;
+}
+
+.modal-login_soc > div a img {
+    border: 2px solid var(--bg2);
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    padding: 8px;
+}

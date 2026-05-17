@@ -1,0 +1,11 @@
+/* KEEP FULL - Main Import File */
+/* Этот файл подключает все компоненты блока full */
+
+@import "full/_container.css";
+@import "full/_bg.css";
+@import "full/_layout.css";
+@import "full/_poster.css";
+@import "full/_title.css";
+@import "full/_meta.css";
+@import "full/_subtitle.css";
+@import "full/_link.css";

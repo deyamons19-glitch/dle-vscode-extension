@@ -1,0 +1,24 @@
+.vscode/
+*.log
+.DS_Store
+Thumbs.db
+/node_modules/
+/backups/
+/uploads/
+/cache/
+/logs/
+*.tmp
+*.temp
+# IDE and OS
+.idea/
+*.swp
+*.swo
+.vs/
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+Thumbs.db
+# Project Specific
+vkinoni.ru/uploads/
+vkinoni.ru/cache/
+vkinoni.ru/logs/

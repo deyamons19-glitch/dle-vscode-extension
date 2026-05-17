@@ -1,0 +1,3 @@
+/* Подключение стилей для header-search */
+@import "./search/_desktop.css";
+@import "./search/_mobile.css";

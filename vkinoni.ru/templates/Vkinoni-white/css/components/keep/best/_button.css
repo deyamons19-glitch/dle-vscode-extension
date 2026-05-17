@@ -1,0 +1,9 @@
+/* KEEP BEST - Button */
+.keep-best_content > a {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--color1) 30%, #8BC34A);
+    padding: 8px 20px;
+    border-radius: var(--radius);
+    margin-top: 15px;
+    font-size: 12px;
+}

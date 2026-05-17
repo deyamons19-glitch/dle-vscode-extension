@@ -1,0 +1,29 @@
+/* Контент модального окна */
+
+.modal-login_content {
+    padding: 35px 60px;
+}
+
+@media (max-width: 860px) {
+    .modal-login_content {
+        padding: 40px;
+    }
+}
+
+.modal-login .e-float > a {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    border-bottom: 1px dotted #20a8d8;
+}
+
+.modal-login_lost {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    font-size: 14px;
+    margin-top: -10px;
+    margin-bottom: 20px;
+    text-decoration: underline dotted #20a8d8;
+    cursor: pointer;
+}

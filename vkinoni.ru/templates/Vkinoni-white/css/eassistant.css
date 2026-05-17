@@ -1,0 +1,13 @@
+/* EASSISTANT 21.0
+Developer: t.me/moretheme
+Developer site: https://lapse.site/
+Screen resolution: 460, 860, 1200, 1600, 1920 */
+
+/* Стили компонентов EASSISTANT */
+@import "eassistant/_variables.css";
+@import "eassistant/_base.css";
+@import "eassistant/_forms.css";
+@import "eassistant/_buttons.css";
+@import "eassistant/_layout.css";
+@import "eassistant/_utilities.css";
+@import "eassistant/_responsive.css";
