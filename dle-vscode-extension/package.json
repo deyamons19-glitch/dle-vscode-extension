@@ -131,6 +131,46 @@
       {
         "command": "dle.generateXFieldSnippets",
         "title": "Сгенерировать сниппеты XFields"
+      },
+      {
+        "command": "dle.debugPhpInTemplate",
+        "title": "Отладить PHP код в шаблоне DLE",
+        "category": "DLE"
+      }
+    ],
+    "debuggers": [
+      {
+        "type": "dle-php",
+        "label": "DLE PHP Debugger",
+        "languages": ["dle"],
+        "configurationAttributes": {
+          "launch": {
+            "required": ["program"],
+            "properties": {
+              "program": {
+                "type": "string",
+                "description": "Путь к PHP файлу для отладки"
+              },
+              "port": {
+                "type": "number",
+                "description": "Порт для подключения Xdebug"
+              }
+            }
+          }
+        },
+        "configurationSnippets": [
+          {
+            "label": "Отладка DLE PHP",
+            "body": {
+              "type": "dle-php",
+              "request": "launch",
+              "name": "${1:Отладка DLE PHP}",
+              "program": "${workspaceFolder}/${2:script}.php",
+              "port": 9003
+            }
+          }
+        ],
+        "adapterExecutableCommand": "dle.debugPhpInTemplate"
       }
     ]
   }
