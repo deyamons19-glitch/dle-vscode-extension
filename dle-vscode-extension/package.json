@@ -136,6 +136,16 @@
         "command": "dle.debugPhpInTemplate",
         "title": "Отладить PHP код в шаблоне DLE",
         "category": "DLE"
+      },
+      {
+        "command": "dle.checkSyntax",
+        "title": "Проверить синтаксис DLE",
+        "category": "DLE"
+      },
+      {
+        "command": "dle.fixSyntax",
+        "title": "Исправить синтаксис DLE",
+        "category": "DLE"
       }
     ],
     "debuggers": [

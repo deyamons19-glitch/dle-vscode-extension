@@ -1,92 +1,110 @@
-/**
- * Реализация пользовательских команд для расширения DLE.
- */
+"use strict";
 
 const vscode = require('vscode');
-const fs = require('fs');
-const path = require('path');
+const { checkDleSyntax } = require('./check-syntax');
 
 /**
- * Активирует команды расширения.
+ * Регистрирует команды расширения
  * @param {vscode.ExtensionContext} context
  */
 function activateCommands(context) {
-  // Команда для генерации сниппетов XFields
-  let generateSnippetsCommand = vscode.commands.registerCommand('dle.generateXFieldSnippets', async () => {
-    const statusBarItem = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 100);
-    statusBarItem.text = "$(sync~spin) Генерация сниппетов XFields...";
-    statusBarItem.show();
-
-    try {
-      // Путь к файлу xfields.txt
-      const xfieldsPath = path.join(vscode.workspace.rootPath, 'vkinoni.ru', 'engine', 'data', 'xfields.txt');
-      
-      // Проверяем существование файла
-      if (!fs.existsSync(xfieldsPath)) {
-        vscode.window.showErrorMessage(`Файл xfields.txt не найден по пути: ${xfieldsPath}`);
-        return;
-      }
-
-      // Читаем и парсим xfields.txt
-      const content = fs.readFileSync(xfieldsPath, 'utf8');
-      const lines = content.split('\r\n');
-      const snippets = {};
-
-      // Базовые сниппеты
-      snippets['DLE XField Given'] = {
-        prefix: 'xfgiven',
-        body: '{xfgiven $1}',
-        description: 'Проверка наличия пользовательского поля'
-      };
-
-      snippets['DLE XField Value'] = {
-        prefix: 'xfvalue',
-        body: '{xfvalue $1}',
-        description: 'Значение пользовательского поля'
-      };
-
-      // Генерируем сниппеты для каждого поля
-      lines.forEach(line => {
-        if (!line.trim()) return;
-        const parts = line.split('|');
-        const key = parts[0].trim();
-        const title = parts[1].trim();
-
-        // Упрощаем префикс
-        const prefix = key.replace(/_id|_count|_type|_plus|_collaps|_videoseed|_world_art|_imdb|_kp|_tmdb|_cvh|_rating|_vote/g, '').split('_').pop();
+    // Команда для ручной проверки синтаксиса
+    let checkSyntaxCommand = vscode.commands.registerCommand('dle.checkSyntax', () => {
+        const editor = vscode.window.activeTextEditor;
+        if (!editor) {
+            vscode.window.showErrorMessage('Нет активного редактора');
+            return;
+        }
         
-        // Создаем сниппет
-        snippets[`DLE XField ${key}`] = {
-          prefix: prefix,
-          body: `{xfgiven ${key}}{xfvalue ${key}}{/xfgiven}`,
-          description: `Поле: ${title}`
-        };
-      });
-
-      // Сохраняем в файл
-      const outputDir = path.join(context.extensionPath, 'snippets');
-      const outputPath = path.join(outputDir, 'xfields.json');
-      
-      // Создаем директорию, если её нет
-      if (!fs.existsSync(outputDir)) {
-        fs.mkdirSync(outputDir, { recursive: true });
-      }
-
-      fs.writeFileSync(outputPath, JSON.stringify(snippets, null, 2), 'utf8');
-      
-      // Обновляем расширение
-      vscode.workspace.fs.readFile(vscode.Uri.file(outputPath)).then(() => {
-        vscode.window.showInformationMessage(`Сниппеты XFields успешно сгенерированы: ${outputPath}`);
-      });
-
-    } catch (error) {
-      vscode.window.showErrorMessage(`Ошибка при генерации сниппетов: ${error.message}`);
-    } finally {
-      statusBarItem.dispose();
-    }
-  });
-
-  context.subscriptions.push(generateSnippetsCommand);
+        if (editor.document.languageId === 'dle' || editor.document.fileName.endsWith('.tpl')) {
+            checkDleSyntax(editor.document, vscode.languages.createDiagnosticCollection('dle'));
+            vscode.window.showInformationMessage('Проверка синтаксиса DLE завершена');
+        } else {
+            vscode.window.showWarningMessage('Команда доступна только для файлов DLE шаблонов');
+        }
+    });
+    
+    // Команда для автоматического исправления ошибок
+    let fixSyntaxCommand = vscode.commands.registerCommand('dle.fixSyntax', async () => {
+        const editor = vscode.window.activeTextEditor;
+        if (!editor) {
+            vscode.window.showErrorMessage('Нет активного редактора');
+            return;
+        }
+        
+        const document = editor.document;
+        if (document.languageId !== 'dle' && !document.fileName.endsWith('.tpl')) {
+            vscode.window.showWarningMessage('Команда доступна только для файлов DLE шаблонов (.tpl)');
+            return;
+        }
+        
+        const text = document.getText();
+        let fixedText = text;
+        let fixesApplied = 0;
+        
+        // Регулярные выражения для поиска незакрытых тегов
+        const openTags = [];
+        const tagRegex = /\{([^\}/]+?)(?:\s[^\}]*)?\}(?![\s\S]*?\{\/\1\})/g;
+        
+        let match;
+        while ((match = tagRegex.exec(text)) !== null) {
+            const tagName = match[1];
+            const tagEndIndex = match.index + match[0].length;
+            
+            // Проверяем, не является ли это специальным тегом, который не требует закрытия
+            const selfClosingTags = ['php', 'include', 'custom', 'if', 'foreach', 'else'];
+            if (selfClosingTags.includes(tagName)) {
+                continue;
+            }
+            
+            // Ищем конец блока для этого тега
+            // Проверяем, есть ли другой тег с таким же именем
+            const closingTag = `{/${tagName}}`;
+            let insertPosition = -1;
+            
+            // Ищем следующий тег с тем же именем или закрывающий тег
+            const remainingText = text.substring(tagEndIndex);
+            const nextTagMatch = remainingText.match(/\{\/?(?:[^\}]+)\}/);
+            
+            if (nextTagMatch) {
+                insertPosition = tagEndIndex + nextTagMatch.index;
+            } else {
+                // Если не найдено других тегов, вставляем в конец документа
+                insertPosition = text.length;
+            }
+            
+            // Вставляем закрывающий тег
+            const insertText = `\{/${tagName}\}`;
+            fixedText = fixedText.substring(0, insertPosition) + insertText + fixedText.substring(insertPosition);
+            
+            // Корректируем позиции для последующих вставок
+            tagRegex.lastIndex += insertText.length;
+            fixesApplied++;
+        }
+        
+        if (fixesApplied > 0) {
+            // Применяем исправления
+            const edit = new vscode.WorkspaceEdit();
+            edit.replace(
+                document.uri,
+                new vscode.Range(
+                    document.positionAt(0),
+                    document.positionAt(text.length)
+                ),
+                fixedText
+            );
+            
+            await vscode.workspace.applyEdit(edit);
+            vscode.window.showInformationMessage(`Исправлено ${fixesApplied} ошибок: добавлены закрывающие теги`);
+        } else {
+            vscode.window.showInformationMessage('Не найдено ошибок, требующих исправления');
+        }
+    });
+    
+    context.subscriptions.push(checkSyntaxCommand);
+    context.subscriptions.push(fixSyntaxCommand);
 }
 
-exports.activateCommands = activateCommands;
+module.exports = {
+    activateCommands
+};

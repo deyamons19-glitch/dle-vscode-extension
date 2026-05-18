@@ -5,8 +5,9 @@ const vscode = require('vscode');
 const fs = require('fs');
 const path = require('path');
 
-// Импортируем модуль проверки синтаксиса
+// Импортируем модуль проверки синтаксиса и команд
 const { activateSyntaxChecking } = require('./check-syntax');
+const { activateCommands } = require('./commands');
 
 // Диагностика для ошибок синтаксиса
 let dleDiagnostics;
@@ -23,6 +24,9 @@ function activate(context) {
     
     // Активируем проверку синтаксиса
     activateSyntaxChecking(context, dleDiagnostics);
+    
+    // Активируем команды
+    activateCommands(context);
     
 
     // Создаем временный PHP файл для отладки
