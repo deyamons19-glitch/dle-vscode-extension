@@ -1,0 +1,18 @@
+{
+  "variables": {
+    "lang": "ru"
+  },
+  "snippets": {
+    "html": {
+      "abbreviations": {
+        "dle-if": "{if $1}$2{else}$3{endif}",
+        "dle-inc": "{include file=\"$1.tpl\"}",
+        "dle-foreach": "{foreach from=$array item=$item}$1{/foreach}",
+        "dle-custom": "{custom template=\"$1.tpl\"}$2{/custom}",
+        "dle-php": "{php}$1{/php}",
+        "dle-kinopoisk": "{xfgiven kinopoisk_id}{xfvalue kinopoisk_id}{/xfgiven}",
+        "dle-imdb": "{xfgiven imdb_id}{xfvalue imdb_id}{/xfgiven}",
+        "dle-tmdb": "{xfgiven tmdb_id}{xfvalue tmdb_id}{/xfgiven}"      }
+    }
+  }
+}

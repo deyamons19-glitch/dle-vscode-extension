@@ -1,0 +1,170 @@
+{
+  "scopeName": "text.html.dle-tpl", "fileTypes": ["tpl"],
+  "injectionSelector": "text.html -meta.embedded -source", "foldingStartMarker": "\{\{?|\[\[?|<!--|\{\s*\$.*\}\s*", "foldingStopMarker": "\}\}?|\]\]?|-->|\{\s*\/.*\}\s*",
+  "patterns": [
+    {
+      "include": "#dle-tags"
+    },
+    {
+      "include": "#dle-custom-fields"
+    },
+    {
+      "include": "#dle-conditional-blocks"
+    },
+    {
+      "include": "#dle-comments"
+    },
+    {
+      "include": "#dle-javascript"
+    },
+    {
+      "include": "#dle-php-blocks"
+    }
+  ],
+  "repository": {
+    "dle-php-blocks": {
+      "patterns": [
+        {
+          "name": "source.php.embedded.dle",
+          "begin": "{php}",
+          "beginCaptures": {
+            "0": {
+              "name": "keyword.control.dle.php.begin"
+            }
+          },
+          "end": "{/php}",
+          "endCaptures": {
+            "0": {
+              "name": "keyword.control.dle.php.end"
+            }
+          },
+          "patterns": [
+            {
+              "include": "source.php"
+            },
+            {
+              "include": "#dle-tags"
+            },
+            {
+              "include": "#dle-custom-fields"
+            },
+            {
+              "include": "#dle-conditional-blocks"
+            }
+          ]
+        }
+      ]
+    },
+    "dle-tags": {
+      "patterns": [
+        {
+          "name": "keyword.control.dle.include",
+          "match": "\\{include\\s+file=[\\\"'].*?[\\\"']\\}"
+        },
+        {
+          "name": "keyword.control.dle.custom",
+          "match": "\\{custom\\s+template=[\\\"'].*?[\\\"']\\}"
+        },
+        {
+          "name": "keyword.control.dle.condition",
+          "match": "\\{/(?:if|foreach)\\}|\\{(?:if|else|foreach)\\}"
+        },
+        {
+          "name": "keyword.control.dle.loop",
+          "match": "\\{/(?:foreach)\\}|\\{foreach\\}"
+        },
+        {
+          "name": "variable.other.dle",
+          "match": "\\{title\\}|\\{full-link\\}|\\{short-story\\}|\\{full-story\\}|\\{news-id\\}|\\{comments\\}|\\{comments-num\\}|\\{addcomments\\}|\\{date=.*?\\}"
+        }
+      ]
+    },
+    "dle-custom-fields": {
+      "patterns": [
+        {
+          "name": "entity.other.attribute-name.dle.custom-field.value",
+          "match": "\\[xfvalue_[^\\]]*\\]"
+        },
+        {
+          "name": "keyword.control.dle.conditional-block.start",
+          "match": "\\[xfgiven_[^\\]]*\\]"
+        },
+        {
+          "name": "keyword.control.dle.conditional-block.end",
+          "match": "\\[/xfgiven_[^\\]]*\\]"
+        }
+      ]
+    },
+    "dle-conditional-blocks": {
+      "patterns": [
+        {
+          "name": "keyword.control.dle.conditional-block.start.catlist",
+          "match": "\\[catlist=[^\\]]*\\]"
+        },
+        {
+          "name": "keyword.control.dle.conditional-block.end.catlist",
+          "match": "\\[/catlist\\]"
+        },
+        {
+          "name": "keyword.control.dle.conditional-block.start.not-catlist",
+          "match": "\\[not-catlist=[^\\]]*\\]"
+        },
+        {
+          "name": "keyword.control.dle.conditional-block.end.not-catlist",
+          "match": "\\[/not-catlist\\]"
+        },
+        {
+          "name": "keyword.control.dle.conditional-block.start.add-favorites",
+          "match": "\\[add-favorites\\]"
+        },
+        {
+          "name": "keyword.control.dle.conditional-block.end.add-favorites",
+          "match": "\\[/add-favorites\\]"
+        },
+        {
+          "name": "keyword.control.dle.conditional-block.start.del-favorites",
+          "match": "\\[del-favorites\\]"
+        },
+        {
+          "name": "keyword.control.dle.conditional-block.end.del-favorites",
+          "match": "\\[/del-favorites\\]"
+        },
+        {
+          "name": "keyword.control.dle.conditional-block.start.not-xfvalue",
+          "match": "\\[not-xfvalue_[^\\]]*\\]"
+        },
+        {
+          "name": "keyword.control.dle.conditional-block.end.not-xfvalue",
+          "match": "\\[/not-xfvalue_[^\\]]*\\]"
+        }
+      ]
+    },
+    "dle-comments": {
+      "patterns": [
+        {
+          "name": "comment.block.html.dle",
+          "begin": "<!--",
+          "end": "-->",
+          "patterns": [
+            {
+              "name": "keyword.control.dle.comment",
+              "match": "//"
+            }
+          ]
+        }
+      ]
+    },
+    "dle-javascript": {
+      "patterns": [
+        {
+          "name": "variable.other.js.dle",
+          "match": "\\bdle_\\w+\\b"
+        },
+        {
+          "name": "variable.other.js.dle",
+          "match": "\\bconfig\\[\\w+\\]\\b"
+        }
+      ]
+    }
+  }
+}

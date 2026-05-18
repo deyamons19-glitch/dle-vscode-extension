@@ -1,0 +1,137 @@
+{
+  "name": "dle",
+  "displayName": "DLE Template Support",
+  "description": "Поддержка шаблонов DataLife Engine (DLE)",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+
+  "main": "./extension.js",
+  "icon": "images/icon.png",
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
+  "contributes": {
+    "emmet.extensionsPath": "./emmet.json",
+    
+    "languages": [
+      {
+        "id": "dle",
+        "aliases": ["DLE", "dle"],
+        "extensions": [".tpl", "*.tpl"],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "dle-shortstory",
+        "aliases": ["DLE Shortstory", "dle-shortstory"],
+        "extensions": [".tpl", "*.tpl"],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "dle-fullstory",
+        "aliases": ["DLE Fullstory", "dle-fullstory"],
+        "extensions": [".tpl", "*.tpl"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "dle",
+        "scopeName": "source.dle",
+        "path": "./syntaxes/dle.tmLanguage.json"
+      },
+      {
+        "language": "dle-shortstory",
+        "scopeName": "text.html.dle-shortstory",
+        "path": "./syntaxes/dle-shortstory.tmLanguage.json"
+      },
+      {
+        "language": "dle-fullstory",
+        "scopeName": "text.html.dle-fullstory",
+        "path": "./syntaxes/dle-fullstory.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "dle",
+        "path": "./snippets/dle.json"
+      },
+      {
+        "language": "dle",
+        "path": "./snippets/xfields.json"
+      },
+      {
+        "language": "dle",
+        "path": "./snippets/common-structures.code-snippets"
+      },
+      {
+        "language": "dle",
+        "path": "./snippets/html.code-snippets"
+      },
+      {
+        "language": "dle",
+        "path": "./snippets/new-tpl.code-snippets"
+      },
+      {
+        "language": "dle",
+        "path": "./snippets/templates.json"
+      },
+      {
+        "language": "dle",
+        "path": "./snippets/tpl.code-snippets"
+      },
+      {
+        "language": "dle",
+        "path": "./snippets/plugins.json"
+      },
+      {
+        "language": "dle",
+        "path": "./snippets/templates/info-block.json"
+      },
+      {
+        "language": "dle",
+        "path": "./snippets/templates/movie-card.json"
+      }
+    ],
+    "tokenColors": [
+      {
+        "name": "DLE Keywords",
+        "scope": "keyword.control.dle",
+        "settings": {
+          "foreground": "#FF9900",
+          "fontStyle": "bold"
+        }
+      },
+      {
+        "name": "DLE Variables",
+        "scope": "variable.other.dle",
+        "settings": {
+          "foreground": "#66CCFF"
+        }
+      },
+      {
+        "name": "DLE Date",
+        "scope": "constant.character.date.dle",
+        "settings": {
+          "foreground": "#99CC99"
+        }
+      },
+      {
+        "name": "DLE XField Tags",
+        "scope": ["support.function.xfgiven.dle", "support.function.xfvalue.dle"],
+        "settings": {
+          "foreground": "#FF6B6B",
+          "fontStyle": "italic"
+        }
+      }
+    ],
+    "commands": [
+      {
+        "command": "dle.generateXFieldSnippets",
+        "title": "Сгенерировать сниппеты XFields"
+      }
+    ]
+  }
+}

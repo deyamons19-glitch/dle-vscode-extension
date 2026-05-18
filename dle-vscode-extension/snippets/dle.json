@@ -1,0 +1,87 @@
+{
+  "DLE Include": {
+    "prefix": "include",
+    "body": "{include file=\"$1\"}",
+    "description": "Вставка include шаблона"
+  },
+  "DLE Custom": {
+    "prefix": "custom",
+    "body": "{custom template=\"$1\"}$2{/custom}",
+    "description": "Вставка custom"
+  },
+  "DLE If": {
+    "prefix": "if",
+    "body": "{if $1}$2{else}$3{endif}",
+    "description": "Условие if-else-endif"
+  },
+  "DLE Foreach": {
+    "prefix": "foreach",
+    "body": "{foreach from=$array item=$item}$1{/foreach}",
+    "description": "Цикл foreach"
+  },
+  "DLE Date": {
+    "prefix": "date",
+    "body": "{date=\"d/m/Y\"}{$1}{/date}",
+    "description": "Форматированная дата"
+  },
+  "DLE PHP Block": {
+    "prefix": "php",
+    "body": "{php}$1{/php}",
+    "description": "PHP-блок"
+  },
+  "DLE Title": {
+    "prefix": "title",
+    "body": "{title}",
+    "description": "Заголовок новости"
+  },
+  "DLE Short Story": {
+    "prefix": "short",
+    "body": "{short-story}",
+    "description": "Краткое описание"
+  },
+  "DLE Full Story": {
+    "prefix": "full",
+    "body": "{full-story}",
+    "description": "Полный текст"
+  },
+  "DLE Category": {
+    "prefix": "category",
+    "body": "{category}",
+    "description": "Категория новости"
+  },
+  "DLE Author": {
+    "prefix": "author",
+    "body": "{author}",
+    "description": "Автор новости"
+  },
+  "DLE Rating": {
+    "prefix": "rating",
+    "body": "{rating}",
+    "description": "Рейтинг новости"
+  },
+  "DLE Comments": {
+    "prefix": "comments",
+    "body": "{comments}",
+    "description": "Количество комментариев"
+  },
+  "DLE Tags": {
+    "prefix": "tags",
+    "body": "{tags}",
+    "description": "Теги новости"
+  },
+  "DLE News ID": {
+    "prefix": "newsid",
+    "body": "{news-id}",
+    "description": "ID новости"
+  },
+  "DLE Edit Date": {
+    "prefix": "editdate",
+    "body": "{edit-date}",
+    "description": "Дата редактирования"
+  },
+  "DLE Edit Reason": {
+    "prefix": "editreason",
+    "body": "{edit-reason}",
+    "description": "Причина редактирования"
+  }
+}
