@@ -180,7 +180,7 @@
             }
           }
         ],
-        "adapterExecutableCommand": "dle.debugPhpInTemplate"
+
       }
     ]
   }
