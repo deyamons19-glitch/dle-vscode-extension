@@ -167,7 +167,6 @@
               }
             }
           }
-        }
         ,"configurationSnippets": [
           {
             "label": "Отладка DLE PHP",
