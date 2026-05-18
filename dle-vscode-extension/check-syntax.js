@@ -1,74 +1,205 @@
-// Простой синтакс-чекер для DLE .tpl
-const fs = require('fs');
-const path = require('path');
+"use strict";
 
-function checkFile(filePath) {
-  const content = fs.readFileSync(filePath, 'utf8');
-  const lines = content.split('\n');
-  let ifStack = [];
-  let foreachStack = [];
+const vscode = require('vscode');
 
-  lines.forEach((line, i) => {
-    const lineNo = i + 1;
-    // Проверка {if}
-    const ifMatches = line.match(/\{if\s+([^}]+)\}/g);
-    if (ifMatches) {
-      ifMatches.forEach(() => ifStack.push(lineNo));
+/**
+ * Проверяет синтаксис DLE-тегов в документе
+ * @param {vscode.TextDocument} document
+ * @param {vscode.DiagnosticCollection} diagnostics
+ */
+function checkDleSyntax(document, diagnostics) {
+    const dleTags = [
+        'title', 'full-link', 'short-story', 'full-story', 'news-id', 'comments', 
+        'comments-num', 'addcomments', 'date', 'category', 'rating', 'vote-num',
+        'author', 'avatar', 'news-num', 'views', 'tags', 'editdate', 'editor',
+        'ip', 'fast-search', 'ban-info', 'pm-link', 'login-link', 'logout-link',
+        'reg-link', 'forgot-link', 'static', 'pages', 'navi', 'banner', 'related_news'
+    ];
+    
+    const diagnosticsList = [];
+    const text = document.getText();
+    
+    // Регулярные выражения для проверки различных типов тегов
+    const patterns = [
+        {
+            // Проверка незакрытых тегов
+            regex: /\{([^\}]+)\}(?!.*\{\/\1\})/g,
+            message: (match) => `Незакрытый тег: ${match}`
+        },
+        {
+            // Проверка непарных тегов (открывающий без закрывающего)
+            regex: /\{([^\}/]+)\}(?![\s\S]*?\{\/\1\})/g,
+            message: (match) => `Открывающий тег ${match} не имеет закрывающего тега`
+        },
+        {
+            // Проверка закрывающих тегов без открывающих
+            regex: /\{\/(\w+)\}/g,
+            message: (match) => {
+                const openingTag = `{${match}}`;
+                if (!text.includes(openingTag)) {
+                    return `Закрывающий тег ${match} не имеет открывающего тега`;
+                }
+                return null;
+            }
+        },
+        {
+            // Проверка некорректных имен тегов
+            regex: /\{([^\}/]+?)\}/g,
+            message: (match) => {
+                // Удаляем параметры из тега (например, date="d.m.Y")
+                const tagName = match.split('=')[0];
+                
+                // Проверяем, не является ли это специальным тегом
+                if (tagName === 'php' || tagName === 'include' || 
+                    tagName === 'custom' || tagName === 'if' || 
+                    tagName === 'foreach' || tagName.match(/^xfvalue_/) ||
+                    tagName.match(/^xfgiven_/) || tagName.match(/^catlist_/)) {
+                    return null;
+                }
+                
+                // Проверяем, существует ли такой тег
+                if (!dleTags.includes(tagName) && !tagName.match(/^\d+$/)) {
+                    return `Неизвестный тег: ${tagName}`;
+                }
+                
+                return null;
+            }
+        },
+        {
+            // Проверка некорректного использования квадратных скобок
+            regex: /\[[^\]]*$/g,
+            message: () => 'Незакрытый квадратный блок'
+        },
+        {
+            // Проверка закрывающих квадратных скобок без открывающих
+            regex: /\][^\]]*$/g,
+            message: () => 'Закрывающая квадратная скобка без открывающей'
+        },
+        {
+            // Проверка некорректного синтаксиса xfgiven/xfvalue
+            regex: /\[xfgiven_([^\]]+)\][\s\S]*?\[\/xfvalue_\1\]/g,
+            message: (match) => `Несоответствие между xfgiven и xfvalue: ${match}`
+        }
+    ];
+    
+    patterns.forEach(pattern => {
+        let match;
+        while ((match = pattern.regex.exec(text)) !== null) {
+            const message = pattern.message(match[1]);
+            if (message) {
+                const startPos = document.positionAt(match.index);
+                const endPos = document.positionAt(match.index + match[0].length);
+                const range = new vscode.Range(startPos, endPos);
+                
+                diagnosticsList.push(
+                    new vscode.Diagnostic(
+                        range,
+                        message,
+                        vscode.DiagnosticSeverity.Error
+                    )
+                );
+            }
+        }
+    });
+    
+    // Дополнительные проверки
+    // Проверка вложенных {php} тегов
+    const phpBlocks = [];
+    let phpMatch;
+    const phpRegex = /\{php\}|\{\/php\}/g;
+    while ((phpMatch = phpRegex.exec(text)) !== null) {
+        phpBlocks.push({
+            index: phpMatch.index,
+            type: phpMatch[0] === '{php}' ? 'open' : 'close'
+        });
     }
-    // Проверка {endif}
-    const endifMatches = line.match(/\{endif\}/g);
-    if (endifMatches) {
-      endifMatches.forEach(() => {
-        if (ifStack.length === 0) {
-          console.log(`${filePath}:${lineNo}: error: лишний {endif}`);
+    
+    // Проверяем правильность вложенности {php} тегов
+    let phpDepth = 0;
+    for (const block of phpBlocks) {
+        if (block.type === 'open') {
+            phpDepth++;
+            if (phpDepth > 1) {
+                const startPos = document.positionAt(block.index);
+                const endPos = document.positionAt(block.index + 5);
+                const range = new vscode.Range(startPos, endPos);
+                
+                diagnosticsList.push(
+                    new vscode.Diagnostic(
+                        range,
+                        'Вложенные {php} блоки не поддерживаются',
+                        vscode.DiagnosticSeverity.Error
+                    )
+                );
+            }
         } else {
-          ifStack.pop();
+            phpDepth--;
+            if (phpDepth < 0) {
+                const startPos = document.positionAt(block.index);
+                const endPos = document.positionAt(block.index + 6);
+                const range = new vscode.Range(startPos, endPos);
+                
+                diagnosticsList.push(
+                    new vscode.Diagnostic(
+                        range,
+                        'Лишний закрывающий тег {/php}',
+                        vscode.DiagnosticSeverity.Error
+                    )
+                );
+            }
         }
-      });
     }
-
-    // Проверка {foreach}
-    const foreachMatches = line.match(/\{foreach\s+from=\$[^\s]+\s+item=\$[^\s]+\}/g);
-    if (foreachMatches) {
-      foreachMatches.forEach(() => foreachStack.push(lineNo));
+    
+    if (phpDepth > 0) {
+        diagnosticsList.push(
+            new vscode.Diagnostic(
+                new vscode.Range(document.lineCount - 1, 0, document.lineCount - 1, 0),
+                'Открывающий тег {php} не закрыт',
+                vscode.DiagnosticSeverity.Error
+            )
+        );
     }
-    // Проверка {endforeach}
-    const endforeachMatches = line.match(/\{endforeach\}/g);
-    if (endforeachMatches) {
-      endforeachMatches.forEach(() => {
-        if (foreachStack.length === 0) {
-          console.log(`${filePath}:${lineNo}: error: лишний {endforeach}`);
-        } else {
-          foreachStack.pop();
-        }
-      });
-    }
-
-    // Проверка {include file="..."}
-    const includeMatches = line.match(/\{include file="([^"]+)"\}/g);
-    if (includeMatches) {
-      includeMatches.forEach(match => {
-        const filePathInTemplate = match.match(/"([^"]+)"/)[1];
-        const fullPath = path.join('d:/vkinoniGrup/vkinoni.ru/templates/Vkinoni-white', filePathInTemplate);
-        if (!fs.existsSync(fullPath)) {
-          console.log(`${filePath}:${lineNo}: error: файл не найден в include: ${filePathInTemplate}`);
-        }
-      });
-    }
-  });
-
-  if (ifStack.length > 0) {
-    console.log(`${filePath}: error: не закрытый {if} на строке: ${ifStack.join(', ')}`);
-  }
-  if (foreachStack.length > 0) {
-    console.log(`${filePath}: error: не закрытый {foreach} на строке: ${foreachStack.join(', ')}`);
-  }
+    
+    diagnostics.set(document.uri, diagnosticsList);
 }
 
-// Пример: node check-syntax.js file.tpl
-const file = process.argv[2];
-if (file) {
-  checkFile(file);
-} else {
-  console.log('Укажите файл: node check-syntax.js <file>');
+/**
+ * Активирует проверку синтаксиса
+ * @param {vscode.ExtensionContext} context
+ * @param {vscode.DiagnosticCollection} diagnostics
+ */
+function activateSyntaxChecking(context, diagnostics) {
+    // Проверяем текущий документ при открытии
+    if (vscode.window.activeTextEditor) {
+        const editor = vscode.window.activeTextEditor;
+        if (editor.document.languageId === 'dle') {
+            checkDleSyntax(editor.document, diagnostics);
+        }
+    }
+    
+    // Проверяем при изменении текста
+    vscode.workspace.onDidChangeTextDocument(e => {
+        if (e.document.languageId === 'dle') {
+            checkDleSyntax(e.document, diagnostics);
+        }
+    });
+    
+    // Проверяем при открытии документа
+    vscode.workspace.onDidOpenTextDocument(e => {
+        if (e.languageId === 'dle') {
+            checkDleSyntax(e, diagnostics);
+        }
+    });
+    
+    // Проверяем при активации редактора
+    vscode.window.onDidChangeActiveTextEditor(e => {
+        if (e && e.document.languageId === 'dle') {
+            checkDleSyntax(e.document, diagnostics);
+        }
+    });
 }
+
+module.exports = {
+    activateSyntaxChecking,
+    checkDleSyntax
+};

@@ -5,12 +5,25 @@ const vscode = require('vscode');
 const fs = require('fs');
 const path = require('path');
 
+// Импортируем модуль проверки синтаксиса
+const { activateSyntaxChecking } = require('./check-syntax');
+
+// Диагностика для ошибок синтаксиса
+let dleDiagnostics;
+
 // This method is called when your extension is activated
 // Your extension is activated the very first time the command is executed
 /**
  * @param {vscode.ExtensionContext} context
  */
 function activate(context) {
+    // Создаем коллекцию диагностики
+    dleDiagnostics = vscode.languages.createDiagnosticCollection('dle');
+    context.subscriptions.push(dleDiagnostics);
+    
+    // Активируем проверку синтаксиса
+    activateSyntaxChecking(context, dleDiagnostics);
+    
 
     // Создаем временный PHP файл для отладки
     function createDebugPhpFile(dleCode, filePath) {
@@ -146,6 +159,12 @@ function deactivate() {
             fs.unlinkSync(path.join(tempDir, file));
         });
         fs.rmdirSync(tempDir);
+    }
+    
+    // Очистка диагностики
+    if (dleDiagnostics) {
+        dleDiagnostics.clear();
+        dleDiagnostics.dispose();
     }
 }
 
