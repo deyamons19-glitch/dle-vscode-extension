@@ -70,7 +70,7 @@
         },
         {
           "name": "keyword.control.dle.condition",
-          "match": "\\\\\\{/(?:if|foreach)\\\\\\}|\\\\\\{(?:if|else|foreach)\\\\\\}"
+          "match": "\\\\\\{/(?:if|else|foreach)\\\\\\}|\\\\\\{(?:if|else|foreach)\\\\\\}"
         },
         {
           "name": "keyword.control.dle.loop",
