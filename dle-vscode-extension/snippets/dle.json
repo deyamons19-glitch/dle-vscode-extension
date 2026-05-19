@@ -11,7 +11,7 @@
   },
   "DLE If": {
     "prefix": "if",
-    "body": "{if $1}$2{else}$3{endif}",
+    "body": "{if $1}$2{else}$3{/if}",
     "description": "Условие if-else-endif"
   },
   "DLE Foreach": {
@@ -83,5 +83,20 @@
     "prefix": "editreason",
     "body": "{edit-reason}",
     "description": "Причина редактирования"
+  },
+  "DLE New Tag DLE 15": {
+    "prefix": "newtag",
+    "body": "{newtag_15 name=\"$1\"}$2{/newtag_15}",
+    "description": "Новый тег DLE 15"
+  },
+  "DLE New Function": {
+    "prefix": "function",
+    "body": "{function:$1}$2{/function}",
+    "description": "Новая функция DLE 15"
+  },
+  "DLE New Condition": {
+    "prefix": "ifnew",
+    "body": "{if:newcondition $1}$2{else}$3{endif}",
+    "description": "Новое условие DLE 15"
   }
 }
