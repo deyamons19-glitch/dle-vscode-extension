@@ -10,8 +10,8 @@ function formatFile(filePath) {
   lines.forEach(line => {
     let trimmed = line.trim();
 
-    // Уменьшаем отступ перед {endif}, {endforeach}
-    if (trimmed.startsWith('{endif}') || trimmed.startsWith('{endforeach}')) {
+    // Уменьшаем отступ перед {/if}, {/foreach}, {endif}, {endforeach}
+    if (trimmed.startsWith('{/if}') || trimmed.startsWith('{/foreach}') || trimmed.startsWith('{endif}') || trimmed.startsWith('{endforeach}')) {
       indentLevel = Math.max(0, indentLevel - 1);
     }
 
@@ -22,8 +22,8 @@ function formatFile(filePath) {
       result.push(''); // сохраняем пустые строки
     }
 
-    // Увеличиваем отступ после {if}, {foreach}
-    if (trimmed.startsWith('{if') || trimmed.startsWith('{foreach')) {
+    // Увеличиваем отступ после {if}, {foreach}, {if:}, {custom}, {include}
+    if (trimmed.startsWith('{if') || trimmed.startsWith('{foreach') || trimmed.startsWith('{if:') || trimmed.startsWith('{custom') || trimmed.startsWith('{include')) {
       indentLevel++;
     }
   });
