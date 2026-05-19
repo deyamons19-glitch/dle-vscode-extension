@@ -21,7 +21,39 @@ let dleDiagnostics;
 /**
  * @param {vscode.ExtensionContext} context
  */
-function activate(context) {
+async function activate(context) {
+    // Автоматическая настройка среды при активации расширения
+    const workspaceFolders = vscode.workspace.workspaceFolders;
+    if (workspaceFolders) {
+        for (const folder of workspaceFolders) {
+            // Проверяем наличие tpl-файлов в рабочей папке
+            const tplFiles = await vscode.workspace.findFiles(new vscode.RelativePattern(folder, "**/*.tpl"), null, 1);
+            
+            if (tplFiles.length > 0) {
+                // Автоматически создаем launch.json и tasks.json, если их нет
+                const vscodeDir = path.join(folder.uri.fsPath, '.vscode');
+                if (!fs.existsSync(vscodeDir)) {
+                    fs.mkdirSync(vscodeDir, { recursive: true });
+                }
+                
+                // Создаем launch.json, если его нет
+                const launchJsonPath = path.join(vscodeDir, 'launch.json');
+                if (!fs.existsSync(launchJsonPath)) {
+                    createLaunchJson(launchJsonPath);
+                    vscode.window.showInformationMessage('Автоматически создан файл .vscode/launch.json для отладки PHP');
+                }
+                
+                // Создаем tasks.json, если его нет
+                const tasksJsonPath = path.join(vscodeDir, 'tasks.json');
+                if (!fs.existsSync(tasksJsonPath)) {
+                    createTasksJson(tasksJsonPath);
+                    vscode.window.showInformationMessage('Автоматически создан файл .vscode/tasks.json для задач DLE');
+                }
+                
+                break; // Настройку достаточно выполнить для одной папки с tpl-файлами
+            }
+        }
+    }
     // Создаем коллекцию диагностики
     dleDiagnostics = vscode.languages.createDiagnosticCollection('dle');
     context.subscriptions.push(dleDiagnostics);
@@ -154,29 +186,18 @@ ${phpCode}
             }
             
             // Запускаем отладку
+            const workspaceFolder = vscode.workspace.getWorkspaceFolder(tempPhpUri);
             const success = await vscode.debug.startDebugging(
-                vscode.workspace.getWorkspaceFolder(tempPhpUri),
-                {
-                    "type": "php",
-                    "request": "launch",
-                    "name": "Отладка DLE PHP",
-                    "program": tempPhpUri.fsPath,
-                    "cwd": path.dirname(document.fileName),
-                    "port": 9003,
-                    "stopOnEntry": true,
-                    "pathMappings": {
-                        "/var/www/html": "${workspaceFolder}"
-                    },
-                    "xdebugSettings": {
-                        "max_children": 100,
-                        "max_data": 1024,
-                        "max_depth": 5
-                    },
-                    "env": {
-                        "DLE_DEBUG": "1"
-                    }
-                }
+                workspaceFolder,
+                "Отладка DLE PHP"
             );
+            
+            if (!success) {
+                // Если конфигурация не найдена, создаем её автоматически
+                await createDebugConfiguration(workspaceFolder, tempPhpUri.fsPath, path.dirname(document.fileName));
+                // Повторяем попытку запуска отладки
+                await vscode.debug.startDebugging(workspaceFolder, "Отладка DLE PHP");
+            }
             
             if (success) {
                 vscode.window.showInformationMessage('Запущена отладка PHP кода из шаблона DLE');
@@ -203,6 +224,7 @@ ${phpCode}
                     "program": "${file}",
                     "cwd": "${fileDirname}",
                     "port": 9003,
+                    "stopOnEntry": true,
                     "pathMappings": {
                         "/var/www/html": "${workspaceFolder}"
                     },
@@ -220,6 +242,51 @@ ${phpCode}
         
         fs.writeFileSync(launchJsonPath, JSON.stringify(launchConfig, null, 4));
         vscode.window.showInformationMessage('Создан файл .vscode/launch.json для отладки PHP');
+    }
+    
+    // Создаем конфигурацию отладки программно
+    async function createDebugConfiguration(workspaceFolder, programPath, cwdPath) {
+        if (!workspaceFolder) {
+            vscode.window.showWarningMessage('Рабочая папка не найдена');
+            return;
+        }
+        
+        // Создаем launch.json с конфигурацией
+        const launchJsonPath = path.join(workspaceFolder.uri.fsPath, '.vscode', 'launch.json');
+        createLaunchJson(launchJsonPath);
+        
+        // Загружаем конфигурацию
+        const config = vscode.workspace.getConfiguration('launch', workspaceFolder.uri);
+        const configurations = config.get('configurations', []);
+        
+        // Проверяем, существует ли уже конфигурация с таким именем
+        const existingConfig = configurations.find(c => c.name === "Отладка DLE PHP");
+        if (!existingConfig) {
+            // Добавляем новую конфигурацию
+            configurations.push({
+                "name": "Отладка DLE PHP",
+                "type": "php",
+                "request": "launch",
+                "program": programPath,
+                "cwd": cwdPath,
+                "port": 9003,
+                "stopOnEntry": true,
+                "pathMappings": {
+                    "/var/www/html": "${workspaceFolder}"
+                },
+                "xdebugSettings": {
+                    "max_children": 100,
+                    "max_data": 1024,
+                    "max_depth": 5
+                },
+                "env": {
+                    "DLE_DEBUG": "1"
+                }
+            });
+            
+            // Сохраняем конфигурацию
+            await config.update('configurations', configurations, vscode.ConfigurationTarget.WorkspaceFolder);
+        }
     }
 
     context.subscriptions.push(debugCommand);
@@ -241,6 +308,95 @@ function deactivate() {
         dleDiagnostics.clear();
         dleDiagnostics.dispose();
     }
+}
+
+// Создаем tasks.json для задач сборки и проверки
+function createTasksJson(tasksJsonPath) {
+    const tasksDir = path.dirname(tasksJsonPath);
+    if (!fs.existsSync(tasksDir)) {
+        fs.mkdirSync(tasksDir, { recursive: true });
+    }
+    
+    const tasksConfig = {
+        "version": "2.0.0",
+        "tasks": [
+            {
+                "label": "Проверить синтаксис DLE",
+                "type": "shell",
+                "command": "node",
+                "args": [
+                    "${workspaceFolder}/dle-vscode-extension/check-syntax.js",
+                    "${file}"
+                ],
+                "group": "build",
+                "presentation": {
+                    "echo": true,
+                    "reveal": "always",
+                    "focus": false,
+                    "panel": "shared"
+                },
+                "problemMatcher": "$dle"
+            },
+            {
+                "label": "Собрать шаблон DLE",
+                "type": "shell",
+                "command": "zip",
+                "args": [
+                    "-r",
+                    "${workspaceFolder}/build/${fileBasenameNoExtension}.zip",
+                    "${fileDirname}"
+                ],
+                "group": "build",
+                "presentation": {
+                    "echo": true,
+                    "reveal": "always",
+                    "focus": false,
+                    "panel": "shared"
+                },
+                "options": {
+                    "cwd": "${workspaceFolder}"
+                },
+                "problemMatcher": []
+            },
+            {
+                "label": "Проверить все tpl-файлы",
+                "type": "shell",
+                "command": "find",
+                "args": [
+                    "${workspaceFolder}",
+                    "-name",
+                    ""*.tpl"",
+                    "-exec",
+                    "node",
+                    "${workspaceFolder}/dle-vscode-extension/check-syntax.js",
+                    "{}", ";"
+                ],
+                "group": "test",
+                "presentation": {
+                    "echo": true,
+                    "reveal": "always",
+                    "focus": "true",
+                    "panel": "new"
+                },
+                "problemMatcher": "$dle"
+            }
+        ]
+    };
+    
+    fs.writeFileSync(tasksJsonPath, JSON.stringify(tasksConfig, null, 4));
+    vscode.window.showInformationMessage('Создан файл .vscode/tasks.json для задач DLE');
+}
+
+// Создаем конфигурацию задач программно
+async function createTasksConfiguration(workspaceFolder) {
+    if (!workspaceFolder) {
+        vscode.window.showWarningMessage('Рабочая папка не найдена');
+        return;
+    }
+    
+    // Создаем tasks.json с конфигурацией
+    const tasksJsonPath = path.join(workspaceFolder.uri.fsPath, '.vscode', 'tasks.json');
+    createTasksJson(tasksJsonPath);
 }
 
 module.exports = {

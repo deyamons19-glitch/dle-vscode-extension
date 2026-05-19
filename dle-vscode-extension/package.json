@@ -6,8 +6,8 @@
     "type": "git",
     "url": "https://github.com/username/dle-vscode-extension.git"
   },
-  "version": "0.0.3",
-  "engines": {
+  "version": "0.0.6",
+  "engines":  {
     "vscode": "^1.80.0"
   },
 
@@ -19,6 +19,35 @@
     "Snippets"
   ],
   "contributes": {
+    "tasks": {
+      "taskDefinitions": [
+        {
+          "type": "dle-check",
+          "description": "Задача проверки синтаксиса DLE",
+          "args": [
+            {
+              "name": "file",
+              "description": "Файл для проверки",
+              "required": true
+            }
+          ]
+        }
+      ]
+    },
+    "problemMatchers": [
+      {
+        "name": "$dle",
+        "owner": "dle",
+        "fileLocation": "absolute",
+        "pattern": {
+          "regexp": "^(.*)\\((\\\\d+)\\):\\\\s(Ошибка|Предупреждение):\\\\s(.*)$",
+          "file": 1,
+          "line": 2,
+          "severity": 3,
+          "message": 4
+        }
+      }
+    ],
     "emmet.extensionsPath": "./emmet.json",
     
     "languages": [
@@ -193,6 +222,33 @@
               "port": {
                 "type": "number",
                 "description": "Порт для подключения Xdebug"
+              },
+              "stopOnEntry": {
+                "type": "boolean",
+                "description": "Останавливаться на первой строке при запуске отладки"
+              },
+              "pathMappings": {
+                "type": "object",
+                "description": "Сопоставление путей между локальной машиной и сервером",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "xdebugSettings": {
+                "type": "object",
+                "description": "Настройки Xdebug",
+                "properties": {
+                  "max_children": { "type": "number" },
+                  "max_data": { "type": "number" },
+                  "max_depth": { "type": "number" }
+                }
+              },
+              "env": {
+                "type": "object",
+                "description": "Переменные окружения",
+                "additionalProperties": {
+                  "type": "string"
+                }
               }
             }
           },
@@ -204,7 +260,19 @@
                 "request": "launch",
                 "name": "${1:Отладка DLE PHP}",
                 "program": "${workspaceFolder}/${2:script}.php",
-              "port": 9003
+                "port": 9003,
+                "stopOnEntry": true,
+                "pathMappings": {
+                  "/var/www/html": "${workspaceFolder}"
+                },
+                "xdebugSettings": {
+                  "max_children": 100,
+                  "max_data": 1024,
+                  "max_depth": 5
+                },
+                "env": {
+                  "DLE_DEBUG": "1"
+                }
               }
             }
           ]

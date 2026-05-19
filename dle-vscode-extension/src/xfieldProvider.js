@@ -85,7 +85,41 @@ class XFieldCompletionProvider {
             item.detail = field.title;
             item.documentation = new vscode.MarkdownString(`Пользовательское поле DLE: **${field.title}**\n\nТип: ${field.type}`);
             
-            // Для сниппетов
+            // Проверяем специальные поля для сериалов
+            if ((field.key.startsWith('episode_type_') || field.key.startsWith('season_type_')) && linePrefix.includes('{xfvalue ')) {
+                // Создаем отдельные предложения для каждого формата
+                const formats = [];
+                
+                if (field.key === 'episode_type_1') {
+                    formats.push({ label: '1 серия', insertText: 'episode_type_1', description: 'Формат: 1 серия, 2 серия, 3 серия' });
+                    formats.push({ label: '1-2 серия', insertText: 'episode_type_2', description: 'Формат: 1-2 серия, 1-3 серия' });
+                    formats.push({ label: '1,2 серия', insertText: 'episode_type_3', description: 'Формат: 1,2 серия, 1,2,3 серия' });
+                    formats.push({ label: '1,2 серия +1', insertText: 'episode_type_4', description: 'Формат: 1,2 серия, 1,2,3 серия, 1-5,6,7 серия' });
+                    formats.push({ label: '1,2,3 серия +1', insertText: 'episode_type_5', description: 'Формат: 1,2,3 серия, 1-5,6,7 серия' });
+                } else if (field.key === 'season_type_1') {
+                    formats.push({ label: '1 сезон', insertText: 'season_type_1', description: 'Формат: 1 сезон, 2 сезон, 3 сезон' });
+                    formats.push({ label: '1-2 сезон', insertText: 'season_type_2', description: 'Формат: 1-2 сезон, 1-3 сезон' });
+                    formats.push({ label: '1,2 сезон', insertText: 'season_type_3', description: 'Формат: 1,2 сезон, 1,2,3 сезон' });
+                    formats.push({ label: '1,2 сезон +1', insertText: 'season_type_4', description: 'Формат: 1,2 сезон, 1,2,3 сезон, 1-5,6,7 сезон' });
+                    formats.push({ label: '1,2,3 сезон +1', insertText: 'season_type_5', description: 'Формат: 1,2,3 сезон, 1-5,6,7 сезон' });
+                }
+                
+                if (formats.length > 0) {
+                    // Заменяем основное предложение на несколько специализированных
+                    return formats.map(format => {
+                        const formatItem = new vscode.CompletionItem(
+                            format.label,
+                            vscode.CompletionItemKind.Property
+                        );
+                        formatItem.insertText = format.insertText;
+                        formatItem.detail = `${field.title} - ${format.description}`;
+                        formatItem.documentation = new vscode.MarkdownString(`**${field.title}**\n\n${format.description}\n\nТип: ${field.type}`);
+                        return formatItem;
+                    });
+                }
+            }
+            
+            // Для остальных полей
             if (linePrefix.endsWith('{xfvalue ') || linePrefix.endsWith('{xfgiven ')) {
                 item.insertText = field.key;
             } else {
@@ -99,7 +133,7 @@ class XFieldCompletionProvider {
             }
             
             return item;
-        }).filter(item => item !== null);
+        }).flat().filter(item => item !== null);
 
         return completionItems;
     }
