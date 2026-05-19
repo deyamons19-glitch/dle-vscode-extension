@@ -1,6 +1,6 @@
 {
   "scopeName": "text.html.dle-tpl", "fileTypes": ["tpl"],
-  "injectionSelector": "text.html -meta.embedded -source", "foldingStartMarker": "\{\{?|\[\[?|<!--|\{\s*\$.*\}\s*", "foldingStopMarker": "\}\}?|\]\]?|-->|\{\s*\/.*\}\s*",
+  "injectionSelector": "text.html -meta.embedded -source", "foldingStartMarker": "\\\\{\\\\{?|\\[\\[?|<!--|\\\\{\\\\s*\\\\$.*?\\\\}\\\\s*", "foldingStopMarker": "\\\\}\\\\}?|\\]\\]?|-->|\\\\{\\\\s*\\\\/.*?\\\\}\\\\s*",
   "patterns": [
     {
       "include": "#dle-tags"
@@ -19,6 +19,9 @@
     },
     {
       "include": "#dle-php-blocks"
+    },
+    {
+      "include": "#dle-15-features"
     }
   ],
   "repository": {
@@ -59,23 +62,23 @@
       "patterns": [
         {
           "name": "keyword.control.dle.include",
-          "match": "\\{include\\s+file=[\\\"'].*?[\\\"']\\}"
+          "match": "\\\\\\{include\\\\\\s+file=[\\\\\\\"'].*?[\\\\\\\"']\\\\\\}"
         },
         {
           "name": "keyword.control.dle.custom",
-          "match": "\\{custom\\s+template=[\\\"'].*?[\\\"']\\}"
+          "match": "\\\\\\{custom\\\\\\s+template=[\\\\\\\"'].*?[\\\\\\\"']\\\\\\}"
         },
         {
           "name": "keyword.control.dle.condition",
-          "match": "\\{/(?:if|foreach)\\}|\\{(?:if|else|foreach)\\}"
+          "match": "\\\\\\{/(?:if|foreach)\\\\\\}|\\\\\\{(?:if|else|foreach)\\\\\\}"
         },
         {
           "name": "keyword.control.dle.loop",
-          "match": "\\{/(?:foreach)\\}|\\{foreach\\}"
+          "match": "\\\\\\{/(?:foreach)\\\\\\}|\\\\\\{foreach\\\\\\}"
         },
         {
           "name": "variable.other.dle",
-          "match": "\\{title\\}|\\{full-link\\}|\\{short-story\\}|\\{full-story\\}|\\{news-id\\}|\\{comments\\}|\\{comments-num\\}|\\{addcomments\\}|\\{date=.*?\\}"
+          "match": "\\\\\\{title\\\\\\}|\\\\\\{full-link\\\\\\}|\\\\\\{short-story\\\\\\}|\\\\\\{full-story\\\\\\}|\\\\\\{news-id\\\\\\}|\\\\\\{comments\\\\\\}|\\\\\\{comments-num\\\\\\}|\\\\\\{addcomments\\\\\\}|\\\\\\{date=.*?\\\\\\}"
         }
       ]
     },
@@ -83,15 +86,15 @@
       "patterns": [
         {
           "name": "entity.other.attribute-name.dle.custom-field.value",
-          "match": "\\[xfvalue_[^\\]]*\\]"
+          "match": "\\\\[xfvalue_[^\\\\]]*\\\\]"
         },
         {
           "name": "keyword.control.dle.conditional-block.start",
-          "match": "\\[xfgiven_[^\\]]*\\]"
+          "match": "\\\\[xfgiven_[^\\\\]]*\\\\]"
         },
         {
           "name": "keyword.control.dle.conditional-block.end",
-          "match": "\\[/xfgiven_[^\\]]*\\]"
+          "match": "\\\\[/xfgiven_[^\\\\]]*\\\\]"
         }
       ]
     },
@@ -99,43 +102,43 @@
       "patterns": [
         {
           "name": "keyword.control.dle.conditional-block.start.catlist",
-          "match": "\\[catlist=[^\\]]*\\]"
+          "match": "\\\\[catlist=[^\\\\]]*\\\\]"
         },
         {
           "name": "keyword.control.dle.conditional-block.end.catlist",
-          "match": "\\[/catlist\\]"
+          "match": "\\\\[/catlist\\\\]"
         },
         {
           "name": "keyword.control.dle.conditional-block.start.not-catlist",
-          "match": "\\[not-catlist=[^\\]]*\\]"
+          "match": "\\\\[not-catlist=[^\\\\]]*\\\\]"
         },
         {
           "name": "keyword.control.dle.conditional-block.end.not-catlist",
-          "match": "\\[/not-catlist\\]"
+          "match": "\\\\[/not-catlist\\\\]"
         },
         {
           "name": "keyword.control.dle.conditional-block.start.add-favorites",
-          "match": "\\[add-favorites\\]"
+          "match": "\\\\\\[add-favorites\\\\\\]"
         },
         {
           "name": "keyword.control.dle.conditional-block.end.add-favorites",
-          "match": "\\[/add-favorites\\]"
+          "match": "\\\\\\[/add-favorites\\\\\\]"
         },
         {
           "name": "keyword.control.dle.conditional-block.start.del-favorites",
-          "match": "\\[del-favorites\\]"
+          "match": "\\\\\\[del-favorites\\\\\\]"
         },
         {
           "name": "keyword.control.dle.conditional-block.end.del-favorites",
-          "match": "\\[/del-favorites\\]"
+          "match": "\\\\\\[/del-favorites\\\\\\]"
         },
         {
           "name": "keyword.control.dle.conditional-block.start.not-xfvalue",
-          "match": "\\[not-xfvalue_[^\\]]*\\]"
+          "match": "\\\\\\[not-xfvalue_[^\\\\\\]]*\\\\\\]"
         },
         {
           "name": "keyword.control.dle.conditional-block.end.not-xfvalue",
-          "match": "\\[/not-xfvalue_[^\\]]*\\]"
+          "match": "\\\\\\[/not-xfvalue_[^\\\\\\]]*\\\\\\]"
         }
       ]
     },
@@ -158,11 +161,27 @@
       "patterns": [
         {
           "name": "variable.other.js.dle",
-          "match": "\\bdle_\\w+\\b"
+          "match": "\\\\\\bdle_\\\\\\w+\\\\\\b"
         },
         {
           "name": "variable.other.js.dle",
-          "match": "\\bconfig\\[\\w+\\]\\b"
+          "match": "\\\\\\bconfig\\\\\\[\\\\\\w+\\\\\\]\\\\\\b"
+        }
+      ]
+    },
+    "dle-15-features": {
+      "patterns": [
+        {
+          "name": "keyword.control.dle.15.new-tag",
+          "match": "\\\\\\{newtag_15\\\\\\s.*?\\\\\\}"
+        },
+        {
+          "name": "keyword.control.dle.15.new-function",
+          "match": "\\\\\\{function:.*?\\\\\\}"
+        },
+        {
+          "name": "keyword.control.dle.15.new-condition",
+          "match": "\\\\\\{if:\\\\\\s*newcondition.*?\\\\\\}"
         }
       ]
     }
