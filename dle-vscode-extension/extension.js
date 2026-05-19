@@ -6,8 +6,12 @@ const fs = require('fs');
 const path = require('path');
 
 // Импортируем модуль проверки синтаксиса и команд
-const { activateSyntaxChecking } = require('./check-syntax');
+const { activateSyntaxChecking, checkDleSyntax } = require('./check-syntax');
 const { activateCommands } = require('./commands');
+// Импортируем провайдер автозавершения, провайдер определений и провайдер диагностики XFields
+const XFieldCompletionProvider = require('./src/xfieldProvider');
+const XFieldDefinitionProvider = require('./src/definitionProvider');
+const DiagnosticsProvider = require('./src/diagnosticsProvider');
 
 // Диагностика для ошибок синтаксиса
 let dleDiagnostics;
@@ -25,8 +29,37 @@ function activate(context) {
     // Активируем проверку синтаксиса
     activateSyntaxChecking(context, dleDiagnostics);
     
+    // Настраиваем автоматическую проверку при сохранении
+    vscode.workspace.onDidSaveTextDocument(document => {
+        if (document.languageId === 'dle') {
+            checkDleSyntax(document, dleDiagnostics);
+            vscode.window.showInformationMessage('Проверка синтаксиса DLE завершена');
+        }
+    });
+    
     // Активируем команды
     activateCommands(context);
+    
+    // Активируем провайдер автозавершения XFields
+    const xfieldProvider = new XFieldCompletionProvider();
+    const xfieldProviderDisposable = vscode.languages.registerCompletionItemProvider(
+        'dle',
+        xfieldProvider,
+        '{' // Trigger символ для активации автозавершения
+    );
+    context.subscriptions.push(xfieldProviderDisposable);
+    
+    // Активируем провайдер определений XFields
+    const xfieldDefinitionProvider = new XFieldDefinitionProvider();
+    const definitionProviderDisposable = vscode.languages.registerDefinitionProvider(
+        'dle',
+        xfieldDefinitionProvider
+    );
+    context.subscriptions.push(definitionProviderDisposable);
+    
+    // Активируем провайдер диагностики для проверки xfields
+    const diagnosticsProvider = new DiagnosticsProvider(dleDiagnostics);
+    context.subscriptions.push(diagnosticsProvider);
     
 
     // Создаем временный PHP файл для отладки
@@ -53,7 +86,24 @@ function activate(context) {
 // Источник: ${filePath}
 
 define('DATALIFEENGINE', true);
-// Здесь можно добавить подключение к конфигурации DLE при необходимости
+define('ROOT_DIR', dirname(__DIR__));
+define('ENGINE_DIR', ROOT_DIR . '/engine');
+
+// Подключаем необходимые файлы DLE
+if (file_exists(ENGINE_DIR . '/classes/mysql.php')) {
+    require_once ENGINE_DIR . '/classes/mysql.php';
+}
+if (file_exists(ENGINE_DIR . '/data/dbconfig.php')) {
+    require_once ENGINE_DIR . '/data/dbconfig.php';
+}
+if (file_exists(ENGINE_DIR . '/classes/parse.class.php')) {
+    require_once ENGINE_DIR . '/classes/parse.class.php';
+}
+
+// Создаем основные объекты
+if (!isset($db)) {
+    $db = new db();
+}
 
 ${phpCode}
 ?>`;
@@ -104,7 +154,7 @@ ${phpCode}
             }
             
             // Запускаем отладку
-            vscode.debug.startDebugging(
+            const success = await vscode.debug.startDebugging(
                 vscode.workspace.getWorkspaceFolder(tempPhpUri),
                 {
                     "type": "php",
@@ -112,9 +162,27 @@ ${phpCode}
                     "name": "Отладка DLE PHP",
                     "program": tempPhpUri.fsPath,
                     "cwd": path.dirname(document.fileName),
-                    "port": 9003
+                    "port": 9003,
+                    "stopOnEntry": true,
+                    "pathMappings": {
+                        "/var/www/html": "${workspaceFolder}"
+                    },
+                    "xdebugSettings": {
+                        "max_children": 100,
+                        "max_data": 1024,
+                        "max_depth": 5
+                    },
+                    "env": {
+                        "DLE_DEBUG": "1"
+                    }
                 }
             );
+            
+            if (success) {
+                vscode.window.showInformationMessage('Запущена отладка PHP кода из шаблона DLE');
+            } else {
+                vscode.window.showErrorMessage('Не удалось запустить отладку PHP кода');
+            }
         }
     });
 
@@ -142,6 +210,9 @@ ${phpCode}
                         "max_children": 100,
                         "max_data": 1024,
                         "max_depth": 5
+                    },
+                    "env": {
+                        "DLE_DEBUG": "1"
                     }
                 }
             ]

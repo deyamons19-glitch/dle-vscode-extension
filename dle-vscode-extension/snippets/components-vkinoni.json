@@ -1,0 +1,207 @@
+{
+  "Vkinoni: Смена темы (JS)": {
+    "prefix": "js-skin-change",
+    "body": [
+      "// CHANGE THEME",
+      "$(document).on('click', function(e) {",
+      "    if ($(e.target).closest('.footer-theme').length) {",
+      "        $('.footer-theme').toggleClass('active');",
+      "    } else if (!$(e.target).closest('.header-user').length) {",
+      "        $('.footer-theme').removeClass('active');",
+      "    }",
+      "});",
+      "",
+      "function skinChange(a) {",
+      "    $.ajax({",
+      "        type: \"POST\",",
+      "        url: \"/index.php\",",
+      "        data: {'action_skin_change': 'yes', 'skin_name': a},",
+      "        success: function() {",
+      "            window.location = window.location.href.split(\"#\")[0];",
+      "        }",
+      "    });",
+      "}"    
+    ],
+    "description": "Функция смены темы из шаблона Vkinoni"
+  },
+  "Vkinoni: Swiper Slider (JS)": {
+    "prefix": "js-swiper-slider",
+    "body": [
+      "// SWIPER SLIDE",
+      "var swiper = new Swiper(\".keep-items_slider\", {",
+      "    slidesPerView: 2,",
+      "    spaceBetween: 20,",
+      "    centeredSlides: false,",
+      "    navigation: {",
+      "        nextEl: \".keep-items_nav .fa-chevron-right\",",
+      "        prevEl: \".keep-items_nav .fa-chevron-left\",",
+      "    },",
+      "    breakpoints: {",
+      "        860: {",
+      "            slidesPerView: 6,",
+      "        },",
+      "    },",
+      "});"    
+    ],
+    "description": "Инициализация слайдера Swiper из шаблона Vkinoni"
+  },
+  "Vkinoni: Оценка цветом (JS)": {
+    "prefix": "js-rating-color",
+    "body": [
+      "// RATING COLOR",
+      "$(\".rating-color\").each(function () {",
+      "    var $this = $(this);",
+      "    var rating = parseFloat($this.text());",
+      "    if (!isNaN(rating)) {",
+      "        if (rating < 4) {",
+      "            $this.addClass(\"low\");",
+      "        } else if (rating < 7) {",
+      "            $this.addClass(\"middle\");",
+      "        }",
+      "    }",
+      "});"    
+    ],
+    "description": "Скрипт окраски рейтинга в зависимости от значения из шаблона Vkinoni"
+  },
+  "Vkinoni: Шапка сайта (header.tpl)": {
+    "prefix": "tpl-header",
+    "body": [
+      "<!DOCTYPE html>",
+      "<html lang=\"ru\">",
+      "<head>",
+      "    <meta charset=\"UTF-8\">",
+      "    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "    <title>{title}</title>",
+      "    <meta name=\"description\" content=\"{description}\">",
+      "    <meta name=\"keywords\" content=\"{keywords}\">",
+      "    {headers}",
+      "    <link rel=\"stylesheet\" href=\"/templates/Vkinoni/css/style.css\">",
+      "</head>",
+      "<body>\n",
+      "<!-- Шапка сайта -->",
+      "<header class=\"header\">",
+      "    <div class=\"container\">",
+      "        <div class=\"header-top\">",
+      "            <div class=\"logo\">",
+      "                <a href=\"/\"><img src=\"/templates/Vkinoni/images/logo.png\" alt=\"Логотип\"></a>",
+      "            </div>",
+      "            <div class=\"header-user\">",
+      "                {login}",
+      "            </div>",
+      "        </div>",
+      "    </div>",
+      "</header>"
+    ],
+    "description": "Структура шапки сайта из шаблона Vkinoni"
+  },
+  "Vkinoni: Подвал сайта (footer.tpl)": {
+    "prefix": "tpl-footer",
+    "body": [
+      "<!-- Подвал сайта -->",
+      "<footer class=\"footer\">",
+      "    <div class=\"container\">",
+      "        <div class=\"footer-content\">",
+      "            <div class=\"footer-info\">",
+      "                <p>&copy; {year} {site_name}. Все права защищены.</p>",
+      "                <p><a href=\"/policy\">Политика конфиденциальности</a></p>",
+      "            </div>",
+      "            <div class=\"footer-theme\">",
+      "                <span class=\"theme-text\">Тема:</span>",
+      "                <button data-skin=\"white\" class=\"theme-btn\">Светлая</button>",
+      "                <button data-skin=\"dark\" class=\"theme-btn\">Темная</button>",
+      "            </div>",
+      "        </div>",
+      "    </div>",
+      "</footer>",
+      "",
+      "<script src=\"/templates/Vkinoni/js/jquery.js\"></script>",
+      "<script src=\"/templates/Vkinoni/js/main.js\"></script>",
+      "{include file=\"engine.modules.js\"}",
+      "</body>",
+      "</html>"
+    ],
+    "description": "Структура подвала сайта из шаблона Vkinoni"
+  },
+  "Vkinoni: Боковая панель (sidebar)": {
+    "prefix": "tpl-sidebar",
+    "body": [
+      "<!-- Боковая панель -->",
+      "<aside class=\"sidebar\">",
+      "    <div class=\"widget\">",
+      "        <h3>Категории</h3>",
+      "        <ul class=\"category-list\">",
+      "            {menu category}",
+      "        </ul>",
+      "    </div>",
+      "    <div class=\"widget\">",
+      "        <h3>Популярные фильмы</h3>",
+      "        <ul class=\"popular-movies\">",
+      "            {include file=\"engine.modules.most_watched\"}",
+      "        </ul>",
+      "    </div>",
+      "    <div class=\"widget\">",
+      "        <h3>Свежие комментарии</h3>",
+      "        <ul class=\"recent-comments\">",
+      "            {include file=\"engine.modules.last_comments\"}",
+      "        </ul>",
+      "    </div>",
+      "</aside>"
+    ],
+    "description": "Структура боковой панели с виджетами"
+  },
+  "Vkinoni: Блок рейтинга фильма": {
+    "prefix": "tpl-rating",
+    "body": [
+      "<!-- Блок рейтинга -->",
+      "<div class=\"rating\">",
+      "    <div class=\"rating-count\">",
+      "        <span class=\"rating-color\">{rating_avg}</span>",
+      "        <span>/</span>",
+      "        <span>10</span>",
+      "    </div>",
+      "    <div class=\"rating-bar\">",
+      "        <div class=\"bar-fill\" style=\"width: {rating_percentage}%\"></div>",
+      "    </div>",
+      "    <div class=\"rating-votes\">({rating_votes} голосов)</div>",
+      "</div>"
+    ],
+    "description": "Структура блока рейтинга фильма"
+  },
+  "Vkinoni: Форма комментариев": {
+    "prefix": "tpl-comments-form",
+    "body": [
+      "<!-- Форма комментариев -->",
+      "<div id=\"comments-form\">",
+      "    <h3>Оставить комментарий</h3>",
+      "    {addcomments}",
+      "</div>"
+    ],
+    "description": "Структура формы добавления комментариев"
+  },
+  "Vkinoni: Блок \"Поделиться\"": {
+    "prefix": "tpl-share",
+    "body": [
+      "<!-- Блок Поделиться -->",
+      "<div class=\"social-share\">",
+      "    <span>Поделиться:</span>",
+      "    <a href=\"https://vk.com/share.php?url={full_link}\" target=\"_blank\" class=\"btn-share\" title=\"Поделиться ВКонтакте\"><i class=\"fa fa-vk\"></i></a>",
+      "    <a href=\"https://t.me/share/url?url={full_link}\" target=\"_blank\" class=\"btn-share\" title=\"Поделиться в Telegram\"><i class=\"fa fa-telegram\"></i></a>",
+      "    <a href=\"https://www.facebook.com/sharer/sharer.php?u={full_link}\" target=\"_blank\" class=\"btn-share\" title=\"Поделиться в Facebook\"><i class=\"fa fa-facebook\"></i></a>",
+      "</div>"
+    ],
+    "description": "Блок кнопок для поделиться материалом в социальных сетях"
+  },
+  "Vkinoni: Рекомендованные фильмы": {
+    "prefix": "tpl-recommended",
+    "body": [
+      "<!-- Рекомендованные фильмы -->",
+      "<div class=\"recommended-movies\">",
+      "    <h3>Вам может понравиться</h3>",
+      "    <div class=\"movies-grid\">",
+      "        {related_news limit=\"6\"}",
+      "    </div>",
+      "</div>"
+    ],
+    "description": "Блок рекомендованных фильмов на основе тегов"
+  }
+}

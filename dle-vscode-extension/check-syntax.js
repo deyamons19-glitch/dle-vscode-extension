@@ -20,6 +20,15 @@ function checkDleSyntax(document, diagnostics) {
     const text = document.getText();
     
     // Регулярные выражения для проверки различных типов тегов
+    // Специальные теги, которые не требуют закрытия
+    const selfClosingTags = ['php', 'include', 'custom', 'if', 'foreach', 'else'];
+    
+    // Специальные блоки с квадратными скобками
+    const conditionalBlocks = [
+        'xfgiven_', 'not-xfvalue_', 'catlist=', 'not-catlist=',
+        'add-favorites', 'del-favorites', 'user-group=', 'not-user-group='
+    ];
+    
     const patterns = [
         {
             // Проверка незакрытых тегов
@@ -50,10 +59,17 @@ function checkDleSyntax(document, diagnostics) {
                 const tagName = match.split('=')[0];
                 
                 // Проверяем, не является ли это специальным тегом
-                if (tagName === 'php' || tagName === 'include' || 
-                    tagName === 'custom' || tagName === 'if' || 
-                    tagName === 'foreach' || tagName.match(/^xfvalue_/) ||
-                    tagName.match(/^xfgiven_/) || tagName.match(/^catlist_/)) {
+                if (selfClosingTags.includes(tagName)) {
+                    return null;
+                }
+                
+                // Проверяем, не является ли это условным блоком
+                if (conditionalBlocks.some(block => tagName.startsWith(block) || tagName.includes(block))) {
+                    return null;
+                }
+                
+                // Проверяем, не является ли это пользовательским полем
+                if (tagName.startsWith('xfvalue_') || tagName.startsWith('xfgiven_')) {
                     return null;
                 }
                 

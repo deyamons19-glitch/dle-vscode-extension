@@ -2,9 +2,9 @@ const fs = require('fs');
 const path = require('path');
 
 // Прочитаем xfields.txt
-const xfieldsPath = 'd:/vkinoniGrup/vkinoni.ru/engine/data/xfields.txt';
+const xfieldsPath = path.join(process.cwd(), '..', 'vkinoni.ru', 'engine', 'data', 'xfields.txt');
 const content = fs.readFileSync(xfieldsPath, 'utf8');
-const lines = content.split('\r\n');
+const lines = content.split('\n');
 
 const snippets = {};
 
@@ -39,6 +39,6 @@ lines.forEach(line => {
 });
 
 // Сохраним
-const outputPath = 'd:/vkinoniGrup/dle-vscode-extension/snippets/xfields.json';
+const outputPath = path.join(process.cwd(), 'snippets', 'xfields.json');
 fs.writeFileSync(outputPath, JSON.stringify(snippets, null, 2), 'utf8');
 console.log('Сниппеты XFields сгенерированы:', outputPath);
