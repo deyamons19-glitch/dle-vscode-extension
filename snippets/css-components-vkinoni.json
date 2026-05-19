@@ -1,0 +1,60 @@
+{
+  "Vkinoni: Блок full (CSS)": {
+    "prefix": "css-keep-full",
+    "body": [
+      "/* KEEP FULL - Main Import File */",
+      "/* Этот файл подключает все компоненты блока full */",
+      "",
+      "@import \"full/_container.css\";",
+      "@import \"full/_bg.css\";",
+      "@import \"full/_layout.css\";",
+      "@import \"full/_poster.css\";",
+      "@import \"full/_title.css\";",
+      "@import \"full/_meta.css\";",
+      "@import \"full/_subtitle.css\";",
+      "@import \"full/_link.css\";"
+    ],
+    "description": "Основной файл импорта для CSS блока full из шаблона Vkinoni"
+  },
+  "Vkinoni: Контейнер full (CSS)": {
+    "prefix": "css-keep-full-container",
+    "body": [
+      "/* KEEP FULL - Container */",
+      ".keep-full {",
+      "    position: relative;",
+      "    background: radial-gradient(42% 55% at 70% 35%, rgb(0 0 0 / 0%) 0%, var(--bg3) 100%);",
+      "    color: #fff;",
+      "    padding-top: 150px;",
+      "    padding-bottom: 40px;",
+      "    overflow: hidden;",
+      "}",
+      "",
+      "@media (max-width: 860px) {",
+      "    .keep-full {",
+      "        background: radial-gradient(65% 35% at 50% 20%, rgb(0 0 0 / 0%) 0%, var(--bg3) 100%);",
+      "        padding-bottom: 80px;",
+      "    }",
+      "}"
+    ],
+    "description": "Стили контейнера для CSS блока full из шаблона Vkinoni"
+  },
+  "Vkinoni: Заголовок full (CSS)": {
+    "prefix": "css-keep-full-title",
+    "body": [
+      "/* KEEP FULL - Title */",
+      ".keep-full_title {",
+      "    display: block;",
+      "    font-size: 35px;",
+      "    font-weight: bold;",
+      "    margin-bottom: 15px;",
+      "}",
+      "",
+      "@media (max-width: 860px) {",
+      "    .keep-full_title {",
+      "        font-size: 20px;",
+      "    }",
+      "}"
+    ],
+    "description": "Стили заголовка для CSS блока full из шаблона Vkinoni"
+  }
+}

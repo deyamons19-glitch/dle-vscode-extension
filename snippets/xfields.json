@@ -1,0 +1,372 @@
+{
+  "DLE XField Given": {
+    "prefix": "xfgiven",
+    "body": "{xfgiven $1}",
+    "description": "Проверка наличия пользовательского поля"
+  },
+  "DLE XField Value": {
+    "prefix": "xfvalue",
+    "body": "{xfvalue $1}",
+    "description": "Значение пользовательского поля"
+  },
+  "DLE XField description": {
+    "prefix": "description",
+    "body": "{xfgiven description}{xfvalue description}{/xfgiven}",
+    "description": "Поле: Описание (не уникальное)"
+  },
+  "DLE XField skoro": {
+    "prefix": "skoro",
+    "body": "{xfgiven skoro}{xfvalue skoro}{/xfgiven}",
+    "description": "Поле: Скоро"
+  },
+  "DLE XField status-seriala": {
+    "prefix": "status-seriala",
+    "body": "{xfgiven status-seriala}{xfvalue status-seriala}{/xfgiven}",
+    "description": "Поле: Сериал статус"
+  },
+  "DLE XField cvh": {
+    "prefix": "cvh",
+    "body": "{xfgiven cvh}{xfvalue cvh}{/xfgiven}",
+    "description": "Поле: Плеер Video Hub"
+  },
+  "DLE XField kinopoisk_id": {
+    "prefix": "kinopoisk",
+    "body": "{xfgiven kinopoisk_id}{xfvalue kinopoisk_id}{/xfgiven}",
+    "description": "Поле: ID Кинопоиск"
+  },
+  "DLE XField imdb_id": {
+    "prefix": "imdb",
+    "body": "{xfgiven imdb_id}{xfvalue imdb_id}{/xfgiven}",
+    "description": "Поле: ID IMDB"
+  },
+  "DLE XField tmdb_id": {
+    "prefix": "tmdb",
+    "body": "{xfgiven tmdb_id}{xfvalue tmdb_id}{/xfgiven}",
+    "description": "Поле: ID TMDB"
+  },
+  "DLE XField world_art_id": {
+    "prefix": "art",
+    "body": "{xfgiven world_art_id}{xfvalue world_art_id}{/xfgiven}",
+    "description": "Поле: ID WORLD ART"
+  },
+  "DLE XField veoveo_id": {
+    "prefix": "veoveo",
+    "body": "{xfgiven veoveo_id}{xfvalue veoveo_id}{/xfgiven}",
+    "description": "Поле: Veoveo ID"
+  },
+  "DLE XField id_collaps": {
+    "prefix": "id",
+    "body": "{xfgiven id_collaps}{xfvalue id_collaps}{/xfgiven}",
+    "description": "Поле: ID Коллапс"
+  },
+  "DLE XField poster": {
+    "prefix": "poster",
+    "body": "{xfgiven poster}{xfvalue poster}{/xfgiven}",
+    "description": "Поле: Постер"
+  },
+  "DLE XField posterbg": {
+    "prefix": "posterbg",
+    "body": "{xfgiven posterbg}{xfvalue posterbg}{/xfgiven}",
+    "description": "Поле: Фоновый постер"
+  },
+  "DLE XField posterlogo": {
+    "prefix": "posterlogo",
+    "body": "{xfgiven posterlogo}{xfvalue posterlogo}{/xfgiven}",
+    "description": "Поле: Постер логотипа"
+  },
+  "DLE XField title_ru": {
+    "prefix": "ru",
+    "body": "{xfgiven title_ru}{xfvalue title_ru}{/xfgiven}",
+    "description": "Поле: Название"
+  },
+  "DLE XField title_en": {
+    "prefix": "en",
+    "body": "{xfgiven title_en}{xfvalue title_en}{/xfgiven}",
+    "description": "Поле: Оригинальное название"
+  },
+  "DLE XField title_alt": {
+    "prefix": "alt",
+    "body": "{xfgiven title_alt}{xfvalue title_alt}{/xfgiven}",
+    "description": "Поле: Альтернативное название"
+  },
+  "DLE XField slogan": {
+    "prefix": "slogan",
+    "body": "{xfgiven slogan}{xfvalue slogan}{/xfgiven}",
+    "description": "Поле: Слоган"
+  },
+  "DLE XField iframe_turbo": {
+    "prefix": "turbo",
+    "body": "{xfgiven iframe_turbo}{xfvalue iframe_turbo}{/xfgiven}",
+    "description": "Поле: Плеер Turbo"
+  },
+  "DLE XField video_player": {
+    "prefix": "player",
+    "body": "{xfgiven video_player}{xfvalue video_player}{/xfgiven}",
+    "description": "Поле: Плеер  veoveo"
+  },
+  "DLE XField iframe_vibix": {
+    "prefix": "vibix",
+    "body": "{xfgiven iframe_vibix}{xfvalue iframe_vibix}{/xfgiven}",
+    "description": "Поле: Плеер VIBIX"
+  },
+  "DLE XField iframe_url": {
+    "prefix": "url",
+    "body": "{xfgiven iframe_url}{xfvalue iframe_url}{/xfgiven}",
+    "description": "Поле: Плеер"
+  },
+  "DLE XField iframe_videoseed": {
+    "prefix": "iframe",
+    "body": "{xfgiven iframe_videoseed}{xfvalue iframe_videoseed}{/xfgiven}",
+    "description": "Поле: Плеер Videoseed"
+  },
+  "DLE XField iframe_collaps": {
+    "prefix": "iframe",
+    "body": "{xfgiven iframe_collaps}{xfvalue iframe_collaps}{/xfgiven}",
+    "description": "Поле: Видео Коллапс ссылка на iframe"
+  },
+  "DLE XField trailer": {
+    "prefix": "trailer",
+    "body": "{xfgiven trailer}{xfvalue trailer}{/xfgiven}",
+    "description": "Поле: Трейлер фильма"
+  },
+  "DLE XField video_type": {
+    "prefix": "video",
+    "body": "{xfgiven video_type}{xfvalue video_type}{/xfgiven}",
+    "description": "Поле: Тип видео (фильм, сериал...)"
+  },
+  "DLE XField age": {
+    "prefix": "age",
+    "body": "{xfgiven age}{xfvalue age}{/xfgiven}",
+    "description": "Поле: Возрастное ограничение"
+  },
+  "DLE XField year": {
+    "prefix": "year",
+    "body": "{xfgiven year}{xfvalue year}{/xfgiven}",
+    "description": "Поле: Год выхода"
+  },
+  "DLE XField countries": {
+    "prefix": "countries",
+    "body": "{xfgiven countries}{xfvalue countries}{/xfgiven}",
+    "description": "Поле: Страны"
+  },
+  "DLE XField genres": {
+    "prefix": "genres",
+    "body": "{xfgiven genres}{xfvalue genres}{/xfgiven}",
+    "description": "Поле: Жанры"
+  },
+  "DLE XField last_episode": {
+    "prefix": "episode",
+    "body": "{xfgiven last_episode}{xfvalue last_episode}{/xfgiven}",
+    "description": "Поле: Последний эпизод"
+  },
+  "DLE XField last_translate": {
+    "prefix": "translate",
+    "body": "{xfgiven last_translate}{xfvalue last_translate}{/xfgiven}",
+    "description": "Поле: Последняя озвучка"
+  },
+  "DLE XField translator": {
+    "prefix": "translator",
+    "body": "{xfgiven translator}{xfvalue translator}{/xfgiven}",
+    "description": "Поле: Перевод"
+  },
+  "DLE XField last_season": {
+    "prefix": "season",
+    "body": "{xfgiven last_season}{xfvalue last_season}{/xfgiven}",
+    "description": "Поле: Последний сезон"
+  },
+  "DLE XField episode_count": {
+    "prefix": "episode",
+    "body": "{xfgiven episode_count}{xfvalue episode_count}{/xfgiven}",
+    "description": "Поле: Кол-во эпизодов в сезоне"
+  },
+  "DLE XField quality": {
+    "prefix": "quality",
+    "body": "{xfgiven quality}{xfvalue quality}{/xfgiven}",
+    "description": "Поле: Качество"
+  },
+  "DLE XField uhd": {
+    "prefix": "uhd",
+    "body": "{xfgiven uhd}{xfvalue uhd}{/xfgiven}",
+    "description": "Поле: UHD"
+  },
+  "DLE XField season_videoseed": {
+    "prefix": "season",
+    "body": "{xfgiven season_videoseed}{xfvalue season_videoseed}{/xfgiven}",
+    "description": "Поле: Сезон Videoseed"
+  },
+  "DLE XField episode_videoseed": {
+    "prefix": "episode",
+    "body": "{xfgiven episode_videoseed}{xfvalue episode_videoseed}{/xfgiven}",
+    "description": "Поле: Серия videoseed"
+  },
+  "DLE XField quality_videoseed": {
+    "prefix": "quality",
+    "body": "{xfgiven quality_videoseed}{xfvalue quality_videoseed}{/xfgiven}",
+    "description": "Поле: Качество videoseed"
+  },
+  "DLE XField translate_videoseed": {
+    "prefix": "translate",
+    "body": "{xfgiven translate_videoseed}{xfvalue translate_videoseed}{/xfgiven}",
+    "description": "Поле: Озвучка переводы videoseed"
+  },
+  "DLE XField season_collaps": {
+    "prefix": "season",
+    "body": "{xfgiven season_collaps}{xfvalue season_collaps}{/xfgiven}",
+    "description": "Поле: Сезон Collaps"
+  },
+  "DLE XField episode_collaps": {
+    "prefix": "episode",
+    "body": "{xfgiven episode_collaps}{xfvalue episode_collaps}{/xfgiven}",
+    "description": "Поле: Серия Collaps"
+  },
+  "DLE XField quality_collaps": {
+    "prefix": "quality",
+    "body": "{xfgiven quality_collaps}{xfvalue quality_collaps}{/xfgiven}",
+    "description": "Поле: Качество Collaps"
+  },
+  "DLE XField translate_collaps": {
+    "prefix": "translate",
+    "body": "{xfgiven translate_collaps}{xfvalue translate_collaps}{/xfgiven}",
+    "description": "Поле: Переводы Коллапс"
+  },
+  "DLE XField trivia": {
+    "prefix": "trivia",
+    "body": "{xfgiven trivia}{xfvalue trivia}{/xfgiven}",
+    "description": "Поле: Знаете ли вы"
+  },
+  "DLE XField duration": {
+    "prefix": "duration",
+    "body": "{xfgiven duration}{xfvalue duration}{/xfgiven}",
+    "description": "Поле: Продолжительность"
+  },
+  "DLE XField time": {
+    "prefix": "time",
+    "body": "{xfgiven time}{xfvalue time}{/xfgiven}",
+    "description": "Поле: Продолжительность"
+  },
+  "DLE XField actors": {
+    "prefix": "actors",
+    "body": "{xfgiven actors}{xfvalue actors}{/xfgiven}",
+    "description": "Поле: Актеры"
+  },
+  "DLE XField directors": {
+    "prefix": "directors",
+    "body": "{xfgiven directors}{xfvalue directors}{/xfgiven}",
+    "description": "Поле: Режиссеры"
+  },
+  "DLE XField producers": {
+    "prefix": "producers",
+    "body": "{xfgiven producers}{xfvalue producers}{/xfgiven}",
+    "description": "Поле: Продюссеры"
+  },
+  "DLE XField rating_kp": {
+    "prefix": "rating",
+    "body": "{xfgiven rating_kp}{xfvalue rating_kp}{/xfgiven}",
+    "description": "Поле: Kinopoisk рейтинг"
+  },
+  "DLE XField vote_kp": {
+    "prefix": "vote",
+    "body": "{xfgiven vote_kp}{xfvalue vote_kp}{/xfgiven}",
+    "description": "Поле: Голоса КП"
+  },
+  "DLE XField rating_imdb": {
+    "prefix": "rating",
+    "body": "{xfgiven rating_imdb}{xfvalue rating_imdb}{/xfgiven}",
+    "description": "Поле: IMDB рейтинг"
+  },
+  "DLE XField vote_imdb": {
+    "prefix": "vote",
+    "body": "{xfgiven vote_imdb}{xfvalue vote_imdb}{/xfgiven}",
+    "description": "Поле: Колличество голосов IMDB"
+  },
+  "DLE XField vote_average": {
+    "prefix": "average",
+    "body": "{xfgiven vote_average}{xfvalue vote_average}{/xfgiven}",
+    "description": "Поле: Рейтинг TMDB"
+  },
+  "DLE XField instream_ads": {
+    "prefix": "ads",
+    "body": "{xfgiven instream_ads}{xfvalue instream_ads}{/xfgiven}",
+    "description": "Поле: Наличие рекламы"
+  },
+  "DLE XField vote_count": {
+    "prefix": "vote",
+    "body": "{xfgiven vote_count}{xfvalue vote_count}{/xfgiven}",
+    "description": "Поле: Кол-во голосов TMDB"
+  },
+  "DLE XField rating_world_art": {
+    "prefix": "rating",
+    "body": "{xfgiven rating_world_art}{xfvalue rating_world_art}{/xfgiven}",
+    "description": "Поле: WORLD ART рейтинг"
+  },
+  "DLE XField mirovaja-premera": {
+    "prefix": "mirovaja-premera",
+    "body": "{xfgiven mirovaja-premera}{xfvalue mirovaja-premera}{/xfgiven}",
+    "description": "Поле: Мировая премьера"
+  },
+  "DLE XField premera-v-rf": {
+    "prefix": "premera-v-rf",
+    "body": "{xfgiven premera-v-rf}{xfvalue premera-v-rf}{/xfgiven}",
+    "description": "Поле: Премьера в РФ"
+  },
+  "DLE XField episode_plus": {
+    "prefix": "episode",
+    "body": "{xfgiven episode_plus}{xfvalue episode_plus}{/xfgiven}",
+    "description": "Поле: Последняя серия + 1"
+  },
+  "DLE XField seasone_plus": {
+    "prefix": "seasone",
+    "body": "{xfgiven seasone_plus}{xfvalue seasone_plus}{/xfgiven}",
+    "description": "Поле: Последний сезон + 1"
+  },
+  "DLE XField episode_type_1": {
+    "prefix": "1",
+    "body": "{xfgiven episode_type_1}{xfvalue episode_type_1}{/xfgiven}",
+    "description": "Поле: Форматированная серия вида 1 серия, 2 серия, 3 серия"
+  },
+  "DLE XField episode_type_2": {
+    "prefix": "2",
+    "body": "{xfgiven episode_type_2}{xfvalue episode_type_2}{/xfgiven}",
+    "description": "Поле: Форматированная серия вида 1 серия, 1-2 серия, 1-3 серия, 1-4 серия"
+  },
+  "DLE XField episode_type_3": {
+    "prefix": "3",
+    "body": "{xfgiven episode_type_3}{xfvalue episode_type_3}{/xfgiven}",
+    "description": "Поле: Форматированная серия вида 1 серия, 1,2 серия, 1,2,3 серия, 1,2,3,4 серия"
+  },
+  "DLE XField episode_type_4": {
+    "prefix": "4",
+    "body": "{xfgiven episode_type_4}{xfvalue episode_type_4}{/xfgiven}",
+    "description": "Поле: Форматированная серия + 1 вида: если 1 серия - 1,2 серия, если 2 серия - 1,2,3 серия, если 5 серия - 4,5,6 серия"
+  },
+  "DLE XField episode_type_5": {
+    "prefix": "5",
+    "body": "{xfgiven episode_type_5}{xfvalue episode_type_5}{/xfgiven}",
+    "description": "Поле: Форматированная серия + 1 вида 1,2 серия, 1,2,3 серия, 1,2,3,4,5 серия, 1-5,6,7 серия"
+  },
+  "DLE XField season_type_1": {
+    "prefix": "1",
+    "body": "{xfgiven season_type_1}{xfvalue season_type_1}{/xfgiven}",
+    "description": "Поле: Форматированный сезон вида 1 сезон, 2 сезон, 3 сезон"
+  },
+  "DLE XField season_type_2": {
+    "prefix": "2",
+    "body": "{xfgiven season_type_2}{xfvalue season_type_2}{/xfgiven}",
+    "description": "Поле: Форматированный сезон вида 1 сезон, 1-2 сезон, 1-3 сезон"
+  },
+  "DLE XField season_type_3": {
+    "prefix": "3",
+    "body": "{xfgiven season_type_3}{xfvalue season_type_3}{/xfgiven}",
+    "description": "Поле: Форматированный сезон вида 1 сезон, 1,2 сезон, 1,2,3 сезон"
+  },
+  "DLE XField season_type_4": {
+    "prefix": "4",
+    "body": "{xfgiven season_type_4}{xfvalue season_type_4}{/xfgiven}",
+    "description": "Поле: Форматированный сезон вида: если 1 сезон - 1,2 сезон, если 2 сезон - 1,2,3 сезон, если 5 - 4,5,6"
+  },
+  "DLE XField season_type_5": {
+    "prefix": "5",
+    "body": "{xfgiven season_type_5}{xfvalue season_type_5}{/xfgiven}",
+    "description": "Поле: Форматированный сезон вида 1,2 сезон, 1,2,3 сезон, 1,2,3,4,5 сезон, 1-5,6,7 сезон"
+  }
+}

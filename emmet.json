@@ -1,0 +1,51 @@
+{
+  "variables": {
+    "lang": "ru"
+  },
+  "snippets": {
+    "html": {
+      "abbreviations": {
+        "html": "<html lang=\"$1\">$2</html>",
+        "head": "<head>$1<meta charset=\"UTF-8\">$2<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">$3<title>$4</title>$5</head>",
+        "body": "<body>$1</body>",
+        "div": "<div class=\"$1\">$2</div>",
+        "span": "<span class=\"$1\">$2</span>",
+        "a": "<a href=\"$1\" title=\"$2\">$3</a>",
+        "img": "<img src=\"$1\" alt=\"$2\" title=\"$3\" />",
+        "ul": "<ul class=\"$1\">$2<li>$3</li>$4</ul>",
+        "ol": "<ol class=\"$1\">$2<li>$3</li>$4</ol>",
+        "li": "<li>$1</li>",
+        "p": "<p>$1</p>",
+        "h1": "<h1>$1</h1>",
+        "h2": "<h2>$1</h2>",
+        "h3": "<h3>$1</h3>",
+        "h4": "<h4>$1</h4>",
+        "h5": "<h5>$1</h5>",
+        "h6": "<h6>$1</h6>",
+        "section": "<section class=\"$1\">$2</section>",
+        "article": "<article class=\"$1\">$2</article>",
+        "header": "<header class=\"$1\">$2</header>",
+        "footer": "<footer class=\"$1\">$2</footer>",
+        "nav": "<nav class=\"$1\">$2</nav>",
+        "main": "<main class=\"$1\">$2</main>",
+        "aside": "<aside class=\"$1\">$2</aside>",
+        "form": "<form action=\"$1\" method=\"$2\">$3</form>",
+        "input": "<input type=\"$1\" name=\"$2\" value=\"$3\" placeholder=\"$4\" />",
+        "button": "<button type=\"$1\">$2</button>",
+        "select": "<select name=\"$1\">$2<option value=\"$3\">$4</option>$5</select>",
+        "option": "<option value=\"$1\">$2</option>",
+        "table": "<table class=\"$1\">$2<thead>$3<tr>$4<th>$5</th>$6</tr>$7</thead>$8<tbody>$9<tr>$10<td>$11</td>$12</tr>$13</tbody>$14</table>",
+        "tr": "<tr>$1</tr>",
+        "td": "<td>$1</td>",
+        "th": "<th>$1</th>",
+        "dle-if": "{if $1}$2{else}$3{endif}",
+        "dle-inc": "{include file=\"$1.tpl\"}",
+        "dle-foreach": "{foreach from=$array item=$item}$1{/foreach}",
+        "dle-custom": "{custom template=\"$1.tpl\"}$2{/custom}",
+        "dle-php": "{php}$1{/php}",
+        "dle-kinopoisk": "{xfgiven kinopoisk_id}{xfvalue kinopoisk_id}{/xfgiven}",
+        "dle-imdb": "{xfgiven imdb_id}{xfvalue imdb_id}{/xfgiven}",
+        "dle-tmdb": "{xfgiven tmdb_id}{xfvalue tmdb_id}{/xfgiven}"      }
+    }
+  }
+}

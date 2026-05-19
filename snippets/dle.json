@@ -1,0 +1,147 @@
+{
+  "DLE Include": {
+    "prefix": "include",
+    "body": "{include file=\"$1\"}",
+    "description": "Вставка include шаблона"
+  },
+  "DLE Custom": {
+    "prefix": "custom",
+    "body": "{custom template=\"$1\"}$2{/custom}",
+    "description": "Вставка custom"
+  },
+  "DLE If": {
+    "prefix": "if",
+    "body": "{if $1}$2{else}$3{/if}",
+    "description": "Условие if-else-endif"
+  },
+  "DLE Foreach": {
+    "prefix": "foreach",
+    "body": "{foreach from=$array item=$item}$1{/foreach}",
+    "description": "Цикл foreach"
+  },
+  "DLE Date": {
+    "prefix": "date",
+    "body": "{date=\"d/m/Y\"}{$1}{/date}",
+    "description": "Форматированная дата"
+  },
+  "DLE PHP Block": {
+    "prefix": "php",
+    "body": "{php}$1{/php}",
+    "description": "PHP-блок"
+  },
+  "DLE Title": {
+    "prefix": "title",
+    "body": "{title}",
+    "description": "Заголовок новости"
+  },
+  "DLE Short Story": {
+    "prefix": "short",
+    "body": "{short-story}",
+    "description": "Краткое описание"
+  },
+  "DLE Full Story": {
+    "prefix": "full",
+    "body": "{full-story}",
+    "description": "Полный текст"
+  },
+  "DLE Category URL": {
+    "prefix": "caturl",
+    "body": "{caturl}",
+    "description": "URL категории"
+  },
+  "DLE Category ID": {
+    "prefix": "catid",
+    "body": "{catid}",
+    "description": "ID категории"
+  },
+  "DLE Category Name": {
+    "prefix": "catname",
+    "body": "{catname}",
+    "description": "Название категории"
+  },
+  "DLE Category Icon": {
+    "prefix": "catimg",
+    "body": "{catimg}",
+    "description": "Иконка категории"
+  },
+  "DLE Category Description": {
+    "prefix": "catdescr",
+    "body": "{catdescr}",
+    "description": "Описание категории"
+  },
+  "DLE News URL": {
+    "prefix": "newsurl",
+    "body": "{news-url}",
+    "description": "URL новости"
+  },
+  "DLE News Date": {
+    "prefix": "newsdate",
+    "body": "{news-date}",
+    "description": "Дата публикации новости"
+  },
+  "DLE Vote": {
+    "prefix": "vote",
+    "body": "{vote}",
+    "description": "Форма голосования"
+  },
+  "DLE Banner": {
+    "prefix": "banner",
+    "body": "{banner id=\"$1\"}",
+    "description": "Рекламный баннер по ID"
+  },
+  "DLE Poll": {
+    "prefix": "poll",
+    "body": "{poll id=\"$1\"}",
+    "description": "Опрос по ID"
+  },
+  "DLE Category": {
+    "prefix": "category",
+    "body": "{category}",
+    "description": "Категория новости"
+  },
+  "DLE Author": {
+    "prefix": "author",
+    "body": "{author}",
+    "description": "Автор новости"
+  },
+  "DLE Rating": {
+    "prefix": "rating",
+    "body": "{rating}",
+    "description": "Рейтинг новости"
+  },
+  "DLE Comments": {
+    "prefix": "comments",
+    "body": "{comments}",
+    "description": "Количество комментариев"
+  },
+  "DLE Tags": {
+    "prefix": "tags",
+    "body": "{tags}",
+    "description": "Теги новости"
+  },
+  "DLE Edit Date": {
+    "prefix": "editdate",
+    "body": "{edit-date}",
+    "description": "Дата редактирования"
+  },
+  "DLE Edit Reason": {
+    "prefix": "editreason",
+    "body": "{edit-reason}",
+    "description": "Причина редактирования"
+  },
+  "DLE New Tag DLE 15": {
+    "prefix": "newtag",
+    "body": "{newtag_15 name=\"$1\"}$2{/newtag_15}",
+    "description": "Новый тег DLE 15"
+  },
+  "DLE New Function": {
+    "prefix": "function",
+    "body": "{function:$1}$2{/function}",
+    "description": "Новая функция DLE 15"
+  },
+  "DLE New Condition": {
+    "prefix": "ifnew",
+    "body": "{if:newcondition $1}$2{else}$3{endif}",
+    "description": "Новое условие DLE 15"
+  }
+}

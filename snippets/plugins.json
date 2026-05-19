@@ -1,0 +1,63 @@
+{
+  "//": "Сниппеты для плагинов DLE",
+
+  "Kodik Player": {
+    "prefix": "kodik-player",
+    "body": [
+      "{kodik_player }"
+    ],
+    "description": "Плеер Kodik"
+  },
+  "Kodik Slider": {
+    "prefix": "kodik-slider",
+    "body": [
+      "{kodik_slider }"
+    ],
+    "description": "Слайдер Kodik"
+  },
+  
+  "Vibix Player": {
+    "prefix": "vibix-player",
+    "body": [
+      "{vibix_player }"
+    ],
+    "description": "Плеер VIBIX"
+  },
+  "Vibix Slider": {
+    "prefix": "vibix-slider",
+    "body": [
+      "{vibix_slider }"
+    ],
+    "description": "Слайдер VIBIX"
+  },
+  
+  "Billing Balance": {
+    "prefix": "billing-balance",
+    "body": [
+      "{billing_balance }"
+    ],
+    "description": "Баланс пользователя"
+  },
+  "Billing Button": {
+    "prefix": "billing-button",
+    "body": [
+      "{billing_button }"
+    ],
+    "description": "Кнопка пополнения баланса"
+  },
+  
+  "Store Cart": {
+    "prefix": "store-cart",
+    "body": [
+      "{store_cart }"
+    ],
+    "description": "Корзина магазина"
+  },
+  "Store Order": {
+    "prefix": "store-order",
+    "body": [
+      "{store_order }"
+    ],
+    "description": "Форма заказа"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "Vkinoni-blue: Главная страница": {
+    "prefix": "tpl-blue-main",
+    "body": [
+      "{include file=\"header.tpl\"}",
+      "{include file=\"modules.tpl\"}",
+      "{include file=\"main-page.tpl\"}",
+      "{include file=\"main-footer.tpl\"}"
+    ],
+    "description": "Структура главной страницы Vkinoni-blue"
+  },
+  "Vkinoni-blue: Страница фильма": {
+    "prefix": "tpl-blue-fullstory",
+    "body": [
+      "{include file=\"header.tpl\"}",
+      "{include file=\"modules.tpl\"}",
+      "{include file=\"fullstory.tpl\"}",
+      "{include file=\"main-footer.tpl\"}"
+    ],
+    "description": "Структура страницы фильма Vkinoni-blue"
+  },
+  "Vkinoni-blue: Список новостей": {
+    "prefix": "tpl-blue-shortstory",
+    "body": [
+      "{include file=\"header.tpl\"}",
+      "{include file=\"modules.tpl\"}",
+      "{include file=\"shortstory.tpl\"}",
+      "{include file=\"main-footer.tpl\"}"
+    ],
+    "description": "Структура списка новостей Vkinoni-blue"
+  },
+  "Vkinoni-blue: Страница поиска": {
+    "prefix": "tpl-blue-search",
+    "body": [
+      "{include file=\"header.tpl\"}",
+      "{include file=\"modules.tpl\"}",
+      "{include file=\"search.tpl\"}",
+      "{include file=\"main-footer.tpl\"}"
+    ],
+    "description": "Структура страницы поиска Vkinoni-blue"
+  },
+  "Vkinoni-blue: Страница категории": {
+    "prefix": "tpl-blue-category",
+    "body": [
+      "{include file=\"header.tpl\"}",
+      "{include file=\"modules.tpl\"}",
+      "{include file=\"category.tpl\"}",
+      "{include file=\"main-footer.tpl\"}"
+    ],
+    "description": "Структура страницы категории Vkinoni-blue"
+  },
+  "Vkinoni-blue: Страница тега": {
+    "prefix": "tpl-blue-tag",
+    "body": [
+      "{include file=\"header.tpl\"}",
+      "{include file=\"modules.tpl\"}",
+      "{include file=\"tag.tpl\"}",
+      "{include file=\"main-footer.tpl\"}"
+    ],
+    "description": "Структура страницы тега Vkinoni-blue"
+  }
+}

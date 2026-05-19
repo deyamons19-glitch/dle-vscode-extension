@@ -1,0 +1,26 @@
+{
+  "Новый пользовательский шаблон": {
+    "prefix": "tpl-custom",
+    "body": [
+      "<!-- Пользовательский шаблон -->",
+      "<div class=\"custom-template\">",
+      "    <h2>{title}</h2>",
+      "    <div class=\"content\">",
+      "        {short-story}"
+    ],
+    "description": "Заготовка для создания пользовательского шаблона"
+  },
+  "Кастомный компонент": {
+    "prefix": "component-custom",
+    "body": [
+      "<!-- Кастомный компонент -->",
+      "<div class=\"custom-component\">",
+      "    <div class=\"header\">",
+      "        <h3>$1</h3>",
+      "    </div>",
+      "    <div class=\"body\">",
+      "        $2"
+    ],
+    "description": "Заготовка для создания пользовательского компонента"
+  }
+}
