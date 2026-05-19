@@ -89,6 +89,10 @@
           "match": "\\\\[xfvalue_[^\\\\]]*\\\\]"
         },
         {
+          "name": "entity.other.attribute-name.dle.custom-field.value.bold",
+          "match": "\\\\[xfvalue_[^\\\\]]*\\\\|b\\\\]"
+        },
+        {
           "name": "keyword.control.dle.conditional-block.start",
           "match": "\\\\[xfgiven_[^\\\\]]*\\\\]"
         },
